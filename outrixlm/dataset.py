@@ -7,6 +7,7 @@ import sqlite3
 import tempfile
 import unicodedata
 from collections import Counter
+from contextlib import closing, ExitStack
 from pathlib import Path
 
 LICENSES = {"CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "Unlicense"}
@@ -21,7 +22,7 @@ PRIVACY = [
 
 def clean(text):
     text = unicodedata.normalize("NFC", text.replace("\r\n", "\n").replace("\r", "\n"))
-    text = "".join(c for c in text if c in "\n\t" or unicodedata.category(c) != "Cc")
+    text = "".join(c for c in text if c in "\n\t" or unicodedata.category(c) not in {"Cc", "Cs"})
     return "\n".join(line.rstrip() for line in text.split("\n")).strip("\n ")
 
 def digest(text):
@@ -88,9 +89,8 @@ def prepare(manifest, output, seed="outrix-v1"):
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".dataset-") as tmp:
         stage = Path(tmp) / "result"
         stage.mkdir()
-        with sqlite3.connect(Path(tmp) / "seen.sqlite") as db:
+        with closing(sqlite3.connect(Path(tmp) / "seen.sqlite")) as db:
             db.execute("CREATE TABLE seen (hash TEXT PRIMARY KEY)")
-            from contextlib import ExitStack
             with ExitStack() as stack:
                 files = {s: stack.enter_context((stage / (s + ".jsonl")).open("w", encoding="utf-8", newline="\n"))
                          for s in ("train", "validation", "test")}
@@ -121,8 +121,6 @@ def prepare(manifest, output, seed="outrix-v1"):
                         if counts["accepted"] % 1000 == 0:
                             db.commit()
             db.commit()
-        # Explicitly close SQLite before temporary directory cleanup on Windows.
-        db.close()
         if not counts["accepted"]:
             raise ValueError("No accepted documents")
         hashes = {}
