@@ -1,0 +1,10 @@
+[
+  {
+    "id": "synthetic-demo",
+    "path": "sample.jsonl",
+    "license": "CC0-1.0",
+    "origin": "Original synthetic OutrixLM demonstration text",
+    "attribution": "OutrixLM contributors; demo text dedicated under CC0",
+    "reviewed": true
+  }
+]

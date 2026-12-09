@@ -38,6 +38,10 @@ Python 3.13 requires NumPy 2.1 or newer; Python 3.11 and 3.12 retain NumPy 1.26 
 
 Revoke previously exposed OpenAI and SerpAPI keys immediately; old commits still contain them. Never commit replacements. The optional legacy Tkinter chatbot requires environment variables and requirements-legacy.txt; it is not part of the independent model and is not covered by CPU CI. The .env.example file is a template, not automatically loaded.
 
+## Phase 2: dataset preparation
+
+Run `python -m outrixlm.dataset --manifest data/examples/sources.json --output data/processed/demo` for a synthetic smoke dataset. See [data documentation](data/README.md) for real source review, input format and limitations.
+
 ## Roadmap
 
-Data preparation, tokenizer, Transformer, training, inference and UI integration follow in later phases. Config parameter counts are estimates for a planned tied-embedding architecture.
+Tokenizer, Transformer, training, inference and UI integration follow in later phases. Config parameter counts are estimates for a planned tied-embedding architecture.

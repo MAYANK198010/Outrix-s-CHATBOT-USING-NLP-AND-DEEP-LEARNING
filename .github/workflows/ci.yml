@@ -22,3 +22,4 @@ jobs:
       - run: python -m pip check
       - run: python -m pytest -q
       - run: python main.py --device cpu
+      - run: python -m outrixlm.dataset --manifest data/examples/sources.json --output data/processed/ci-demo
