@@ -4,21 +4,35 @@ Phase 1: CPU-first foundation for a self-trained decoder-only Transformer. No tr
 
 ## Windows setup (PowerShell)
 
-Install Python 3.11 and Git, then:
+Install standard 64-bit CPython 3.11, 3.12 or 3.13 and Git. Python 3.13 is recommended for new Windows environments. Python 3.14 and free-threaded builds are not supported by this setup. CI checks the three supported versions on Windows and Linux.
+
+Verify the base interpreter before creating a virtual environment:
+
+```powershell
+py -3.13 -c "import sys, ssl, sqlite3, venv, ensurepip; print(sys.executable); print(sys.prefix)"
+```
+
+If the interpreter reports missing platform-independent libraries, use a healthy installation instead. For an existing clone, run `git pull origin main` instead of cloning again. Deactivate any active environment and rename an existing `.venv` to a backup before creating a fresh one.
 
 ```powershell
 git clone https://github.com/MAYANK198010/Outrix-s-CHATBOT-USING-NLP-AND-DEEP-LEARNING.git
 cd Outrix-s-CHATBOT-USING-NLP-AND-DEEP-LEARNING
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe main.py
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-For Linux/macOS use python3.11 -m venv .venv and .venv/bin/python in place of the Windows interpreter path. On macOS install torch from the default package index.
+For Linux/macOS use python3.13 -m venv .venv and .venv/bin/python in place of the Windows interpreter path. On macOS install torch from the default package index.
 
 CPU is the default. CUDA and Intel XPU are optional and require compatible PyTorch builds and drivers; neither is needed for Phase 1. Cloud GPU training is planned, not implemented.
+
+## Python compatibility
+
+Python 3.13 requires NumPy 2.1 or newer; Python 3.11 and 3.12 retain NumPy 1.26 compatibility. PyTorch 2.6 or newer and pytest 8.3.3 or newer are required. Dependency ranges are not a lockfile. CPU CI verifies installation, package metadata, tests and the CLI; optional GPU and legacy chatbot dependencies are not verified by this matrix.
 
 ## Security
 
