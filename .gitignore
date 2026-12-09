@@ -15,3 +15,5 @@ data/processed/
 *.pth
 *.safetensors
 *.bin
+
+tokenizer/artifacts/

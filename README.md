@@ -42,6 +42,10 @@ Revoke previously exposed OpenAI and SerpAPI keys immediately; old commits still
 
 Run `python -m outrixlm.dataset --manifest data/examples/sources.json --output data/processed/demo` for a synthetic smoke dataset. See [data documentation](data/README.md) for real source review, input format and limitations.
 
+## Phase 3: custom byte-level BPE
+
+Train with `python -m outrixlm.tokenizer train --dataset data/processed/demo --output tokenizer/artifacts/demo.json --vocab-size 4096`. See [tokenizer documentation](tokenizer/README.md) for encoding, decoding and limits.
+
 ## Roadmap
 
-Tokenizer, Transformer, training, inference and UI integration follow in later phases. Config parameter counts are estimates for a planned tied-embedding architecture.
+Transformer, training, inference and UI integration follow in later phases. Config parameter counts are estimates for a planned tied-embedding architecture.

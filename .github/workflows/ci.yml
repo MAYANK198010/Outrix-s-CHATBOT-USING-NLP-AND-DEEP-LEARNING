@@ -23,3 +23,5 @@ jobs:
       - run: python -m pytest -q
       - run: python main.py --device cpu
       - run: python -m outrixlm.dataset --manifest data/examples/sources.json --output data/processed/ci-demo
+      - run: python -m outrixlm.tokenizer train --dataset data/processed/ci-demo --output tokenizer/artifacts/ci.json --vocab-size 4096
+      - run: python -m outrixlm.tokenizer encode --tokenizer tokenizer/artifacts/ci.json --text "Hello world" --bos --eos
