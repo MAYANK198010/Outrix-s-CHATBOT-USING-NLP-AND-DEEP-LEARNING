@@ -21,3 +21,9 @@ def test_cpu():
 def test_invalid_device():
     with pytest.raises(ValueError):
         resolve_device("invalid")
+
+
+def test_numpy_interop():
+    import numpy as np
+    array = np.array([1, 2], dtype=np.float32)
+    assert torch.from_numpy(array).numpy().tolist() == [1.0, 2.0]

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "outrixlm"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
-dependencies = ["torch>=2.5,<3", "PyYAML>=6,<7"]
+dependencies = ["torch>=2.5,<3", "PyYAML>=6,<7", "numpy>=1.26,<3"]
 
 [tool.setuptools.packages.find]
 include = ["outrixlm*"]
