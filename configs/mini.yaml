@@ -1,0 +1,6 @@
+vocab_size: 16384
+context_length: 512
+n_layers: 6
+n_heads: 8
+d_model: 256
+dropout: 0.1

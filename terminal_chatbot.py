@@ -1,13 +1,14 @@
+import os
 import tkinter as tk
 from tkinter import scrolledtext
 import openai
 from serpapi import GoogleSearch
 
 # Your API keys here
-OPENAI_API_KEY = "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"
-SERPAPI_API_KEY = "54ac3c3dc01c6b7e495c58e24afd651a3fe8f1e0e6fea06492b9ad744a4e9f8a"
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+SERPAPI_API_KEY = os.getenv("SERPAPI_API_KEY")
 
-openai.api_key = OPENAI_API_KEY
+
 
 class ChatbotApp:
     def __init__(self, root):
@@ -60,13 +61,13 @@ class ChatbotApp:
                 {"role": "system", "content": "You are a helpful assistant answering based on provided search results."},
                 {"role": "user", "content": f"Context: {context}\n\nQuestion: {prompt}\nAnswer:"}
             ]
-            response = openai.ChatCompletion.create(
-                model="gpt-3.5-turbo",
+            response = openai.OpenAI(api_key=OPENAI_API_KEY).chat.completions.create(
+                model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
                 messages=messages,
                 max_tokens=250,
                 temperature=0.6
             )
-            return response.choices[0].message['content'].strip()
+            return response.choices[0].message.content.strip()
         except Exception as e:
             return f"OpenAI API Error: {e}"
 
@@ -102,6 +103,8 @@ class ChatbotApp:
         self.chat_display.config(state=tk.DISABLED)
 
 def main():
+    if not OPENAI_API_KEY or not SERPAPI_API_KEY:
+        raise SystemExit('Set OPENAI_API_KEY and SERPAPI_API_KEY before running the optional legacy chatbot.')
     root = tk.Tk()
     ChatbotApp(root)
     root.mainloop()
