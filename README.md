@@ -1,6 +1,6 @@
 # OutrixLM
 
-Phase 1: CPU-first foundation for a self-trained decoder-only Transformer. No trained model or chatbot inference is implemented yet.
+CPU-first self-trained decoder-only Transformer project. The architecture is implemented; trained weights and chatbot inference are not yet available.
 
 ## Windows setup (PowerShell)
 
@@ -46,6 +46,10 @@ Run `python -m outrixlm.dataset --manifest data/examples/sources.json --output d
 
 Train with `python -m outrixlm.tokenizer train --dataset data/processed/demo --output tokenizer/artifacts/demo.json --vocab-size 4096`. See [tokenizer documentation](tokenizer/README.md) for encoding, decoding and limits.
 
+## Phase 4: Transformer architecture
+
+Run `python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json` after training the demo tokenizer. See [model documentation](model/README.md).
+
 ## Roadmap
 
-Transformer, training, inference and UI integration follow in later phases. Config parameter counts are estimates for a planned tied-embedding architecture.
+Training, inference and UI integration follow in later phases.

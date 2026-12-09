@@ -1,0 +1,5 @@
+# Phase 4: Transformer architecture
+
+OutrixLM uses custom decoder blocks, learned token and position embeddings, pre-layer normalization, causal scaled dot-product attention via PyTorch, residual connections, GELU feed-forward layers (4x width), dropout and a tied output head. No pretrained weights are loaded. Forward returns (logits, loss); targets must be pre-shifted next-token IDs of the same shape as inputs. There is no padding mask or ignored target ID yet; use unpadded sequences. Generation supports greedy or temperature/top-k sampling, context cropping and optional EOS stopping. No KV cache. Batch rows that finish early receive repeated EOS until all rows finish.
+
+Run python main.py --device cpu for a forward/backward smoke test, or python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json for tokenizer integration. The tokenizer's actual vocabulary overrides the config for this run only. Randomly initialized generation is not meaningful text. CPU CI covers architecture tests; CUDA and XPU require compatible PyTorch builds and drivers and are not verified here. Training, checkpoints and real corpus evaluation are future phases.
