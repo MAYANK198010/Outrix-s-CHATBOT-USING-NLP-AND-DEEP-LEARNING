@@ -11,12 +11,18 @@ def main():
     parser = argparse.ArgumentParser(description="OutrixLM untrained architecture smoke test")
     parser.add_argument("--config", default="configs/nano.yaml")
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda", "xpu", "auto"])
+    parser.add_argument("--fallback", action="store_true")
+    parser.add_argument("--threads", type=int)
     parser.add_argument("--tokenizer")
     parser.add_argument("--prompt", default="Hello OutrixLM")
     parser.add_argument("--max-new-tokens", type=int, default=8)
     args = parser.parse_args()
     config = ModelConfig.load(args.config)
-    device = resolve_device(args.device)
+    if args.threads is not None:
+        if args.threads < 1:
+            parser.error('--threads must be positive')
+        torch.set_num_threads(args.threads)
+    device = resolve_device(args.device, fallback=args.fallback)
     tokenizer = ByteBPE.load(args.tokenizer) if args.tokenizer else None
     if tokenizer:
         config = replace(config, vocab_size=tokenizer.vocab_size)

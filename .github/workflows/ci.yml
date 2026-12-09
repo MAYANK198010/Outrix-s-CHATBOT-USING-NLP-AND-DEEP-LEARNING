@@ -26,3 +26,6 @@ jobs:
       - run: python -m outrixlm.tokenizer train --dataset data/processed/ci-demo --output tokenizer/artifacts/ci.json --vocab-size 4096
       - run: python -m outrixlm.tokenizer encode --tokenizer tokenizer/artifacts/ci.json --text "Hello world" --bos --eos
       - run: python main.py --device cpu --tokenizer tokenizer/artifacts/ci.json --max-new-tokens 2
+      - run: python -m pip install -r requirements-hardware.txt
+      - run: python -m outrixlm.hardware report
+      - run: python -m outrixlm.hardware benchmark --device cpu --profile configs/hardware/ci.yaml

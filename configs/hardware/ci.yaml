@@ -1,0 +1,6 @@
+threads: 2
+batch_size: 1
+sequence_length: 8
+steps: 1
+warmup: 1
+gradient_accumulation: 1

@@ -53,3 +53,7 @@ Run `python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json` afte
 ## Roadmap
 
 Training, inference and UI integration follow in later phases.
+
+## Phase 4.1: hardware diagnostics
+
+See [hardware setup](docs/hardware.md). CPU remains the default; auto probes CUDA, XPU, then CPU.
