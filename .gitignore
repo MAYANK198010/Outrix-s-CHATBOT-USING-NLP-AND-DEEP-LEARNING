@@ -17,3 +17,7 @@ data/processed/
 *.bin
 
 tokenizer/artifacts/
+
+# Phase 5 transient token streams and checkpoint staging files
+.tokens-*/
+.checkpoint-*.tmp

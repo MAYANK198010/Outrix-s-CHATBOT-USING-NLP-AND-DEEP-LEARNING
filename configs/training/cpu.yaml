@@ -1,0 +1,10 @@
+# Conservative laptop default; keep FP32 and use one microbatch at a time.
+batch_size: 1
+sequence_length: 64
+gradient_accumulation: 4
+max_steps: 100
+warmup_steps: 10
+threads: 8
+precision: fp32
+deterministic: true
+min_available_mb: 512

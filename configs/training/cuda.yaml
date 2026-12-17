@@ -1,0 +1,10 @@
+# Conservative portable CUDA profile; adjustable for a discrete GPU.
+batch_size: 2
+sequence_length: 128
+gradient_accumulation: 4
+max_steps: 100
+warmup_steps: 10
+threads: 4
+precision: fp32
+deterministic: false
+min_available_mb: 512

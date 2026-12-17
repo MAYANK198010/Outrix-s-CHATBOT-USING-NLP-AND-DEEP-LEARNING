@@ -1,0 +1,12 @@
+batch_size: 1
+sequence_length: 32
+gradient_accumulation: 2
+max_steps: 6
+warmup_steps: 2
+eval_every: 2
+eval_batches: 8
+checkpoint_every: 2
+threads: 2
+precision: fp32
+deterministic: true
+min_available_mb: 0

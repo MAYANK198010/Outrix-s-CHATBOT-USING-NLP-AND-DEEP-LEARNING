@@ -1,0 +1,10 @@
+# Intel Arc uses shared RAM. Begin small; increase only after monitoring.
+batch_size: 1
+sequence_length: 128
+gradient_accumulation: 8
+max_steps: 100
+warmup_steps: 10
+threads: 8
+precision: fp32
+deterministic: false
+min_available_mb: 512

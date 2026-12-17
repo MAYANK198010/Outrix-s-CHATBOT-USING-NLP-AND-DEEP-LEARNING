@@ -1,6 +1,6 @@
 # OutrixLM
 
-CPU-first self-trained decoder-only Transformer project. The architecture is implemented; trained weights and chatbot inference are not yet available.
+CPU-first self-trained decoder-only Transformer project. The architecture and local pretraining engine are implemented. Trained weights are generated locally; chatbot inference is planned.
 
 ## Windows setup (PowerShell)
 
@@ -52,8 +52,12 @@ Run `python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json` afte
 
 ## Roadmap
 
-Training, inference and UI integration follow in later phases.
+Pretraining is implemented in Phase 5. Trained-model inference, evaluation on the test split, instruction tuning and UI integration follow in later phases.
 
 ## Phase 4.1: hardware diagnostics
 
 See [hardware setup](docs/hardware.md). CPU remains the default; auto probes CUDA, XPU, then CPU.
+
+## Phase 5: training engine
+
+Train OutrixLM from scratch on the prepared dataset with `python -m outrixlm.train --dataset data/processed/demo --tokenizer tokenizer/artifacts/demo.json --profile configs/training/smoke.yaml --run-dir checkpoints/demo-smoke --device cpu`. See [training documentation](training/README.md) for the CPU and Intel Arc profiles, exact resume, precision options, memory monitoring and PowerShell commands. The synthetic demo is only a functional test, not a useful chatbot corpus.

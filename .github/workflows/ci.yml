@@ -29,3 +29,5 @@ jobs:
       - run: python -m pip install -r requirements-hardware.txt
       - run: python -m outrixlm.hardware report
       - run: python -m outrixlm.hardware benchmark --device cpu --profile configs/hardware/ci.yaml
+      - run: python -m outrixlm.train --device cpu --profile configs/training/smoke.yaml --dataset data/processed/ci-demo --tokenizer tokenizer/artifacts/ci.json --run-dir checkpoints/ci --stop-after 2
+      - run: python -m outrixlm.train --device cpu --profile configs/training/smoke.yaml --dataset data/processed/ci-demo --tokenizer tokenizer/artifacts/ci.json --run-dir checkpoints/ci --resume
