@@ -43,7 +43,10 @@ class ByteBPE:
             if pair in self.ranks:
                 raise ValueError("Duplicate merge")
             token = BASE + len(self.merges)
-            self.vocab[token] = self.vocab[pair[0]] + self.vocab[pair[1]]
+            value = self.vocab[pair[0]] + self.vocab[pair[1]]
+            if len(value) > CHUNK_BYTES:
+                raise ValueError("Merge exceeds byte chunk limit")
+            self.vocab[token] = value
             self.ranks[pair] = token
             self.merges.append(pair)
 
@@ -93,7 +96,12 @@ class ByteBPE:
 
     @classmethod
     def load(cls, path):
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+    @classmethod
+    def from_dict(cls, data):
+        if not isinstance(data, dict):
+            raise ValueError("Expected a tokenizer object")
         if (data.get("version"), data.get("algorithm"), data.get("special"), data.get("chunk_bytes")) != (1, "byte-bpe", SPECIAL, CHUNK_BYTES):
             raise ValueError("Unsupported tokenizer format")
         if not isinstance(data.get("merges"), list) or len(data["merges"]) > 32768 - BASE:

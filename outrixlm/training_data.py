@@ -19,9 +19,9 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def tokenize_split(directory, split, tokenizer, output):
-    """Verify the Phase 2 manifest; never consume test data during training."""
-    if split not in ("train", "validation"):
+def tokenize_split(directory, split, tokenizer, output, *, allow_test=False):
+    """Verify the Phase 2 manifest; test access requires explicit evaluation opt-in."""
+    if split not in ("train", "validation") and not (split == "test" and allow_test):
         raise ValueError("Training accepts only train and validation splits")
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))

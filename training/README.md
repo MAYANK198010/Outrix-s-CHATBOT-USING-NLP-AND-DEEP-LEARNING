@@ -151,4 +151,4 @@ It verifies the pipeline only. For meaningful language learning, prepare a
 larger reviewed/licensed corpus, train its tokenizer on the training split
 only, and use a fresh run directory. Do not publish private raw data,
 token streams or checkpoints; model weights may memorize training material.
-Phase 6 will add trained-weight inference and model evaluation.
+Phase 6 implements [trained-weight inference and model evaluation](../inference/README.md).

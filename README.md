@@ -1,6 +1,6 @@
 # OutrixLM
 
-CPU-first self-trained decoder-only Transformer project. The architecture and local pretraining engine are implemented. Trained weights are generated locally; chatbot inference is planned.
+CPU-first self-trained decoder-only Transformer project. The architecture, local pretraining, trained-checkpoint inference and held-out evaluation are implemented. Trained weights are generated locally; instruction tuning is planned.
 
 ## Windows setup (PowerShell)
 
@@ -52,7 +52,7 @@ Run `python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json` afte
 
 ## Roadmap
 
-Pretraining is implemented in Phase 5. Trained-model inference, evaluation on the test split, instruction tuning and UI integration follow in later phases.
+Phase 5 implements pretraining and Phase 6 implements local inference and held-out test evaluation. Larger reviewed datasets, instruction tuning, quantization and UI integration follow in later phases.
 
 ## Phase 4.1: hardware diagnostics
 
@@ -61,3 +61,7 @@ See [hardware setup](docs/hardware.md). CPU remains the default; auto probes CUD
 ## Phase 5: training engine
 
 Train OutrixLM from scratch on the prepared dataset with `python -m outrixlm.train --dataset data/processed/demo --tokenizer tokenizer/artifacts/demo.json --profile configs/training/smoke.yaml --run-dir checkpoints/demo-smoke --device cpu`. See [training documentation](training/README.md) for the CPU and Intel Arc profiles, exact resume, precision options, memory monitoring and PowerShell commands. The synthetic demo is only a functional test, not a useful chatbot corpus.
+
+## Phase 6: inference and evaluation
+
+Load a Phase 5 checkpoint using `python -m outrixlm.inference generate --checkpoint checkpoints/demo-smoke/best.pt --tokenizer tokenizer/artifacts/demo.json --device cpu --prompt "A Python function"`. The `chat`, `evaluate` and `benchmark` commands run on the same trained weights. See [inference documentation](inference/README.md) for exact PowerShell commands, security, sampling and CPU/XPU comparisons.

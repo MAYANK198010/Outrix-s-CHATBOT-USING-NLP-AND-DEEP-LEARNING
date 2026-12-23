@@ -31,3 +31,6 @@ jobs:
       - run: python -m outrixlm.hardware benchmark --device cpu --profile configs/hardware/ci.yaml
       - run: python -m outrixlm.train --device cpu --profile configs/training/smoke.yaml --dataset data/processed/ci-demo --tokenizer tokenizer/artifacts/ci.json --run-dir checkpoints/ci --stop-after 2
       - run: python -m outrixlm.train --device cpu --profile configs/training/smoke.yaml --dataset data/processed/ci-demo --tokenizer tokenizer/artifacts/ci.json --run-dir checkpoints/ci --resume
+      - run: python -m outrixlm.inference generate --device cpu --threads 2 --checkpoint checkpoints/ci/best.pt --tokenizer tokenizer/artifacts/ci.json --prompt "Hello world" --max-new-tokens 4 --seed 42
+      - run: python -m outrixlm.inference evaluate --device cpu --threads 2 --checkpoint checkpoints/ci/best.pt --tokenizer tokenizer/artifacts/ci.json --dataset data/processed/ci-demo
+      - run: python -m outrixlm.inference benchmark --device cpu --threads 2 --checkpoint checkpoints/ci/best.pt --tokenizer tokenizer/artifacts/ci.json --prompt "Hello world" --max-new-tokens 4 --warmup 1 --repeats 2
