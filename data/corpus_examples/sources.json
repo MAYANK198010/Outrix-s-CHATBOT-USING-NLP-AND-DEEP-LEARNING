@@ -1,0 +1,26 @@
+[
+  {
+    "id": "original-english-starter",
+    "path": "english.jsonl",
+    "license": "CC0-1.0",
+    "origin": "Original OutrixLM Phase 7 educational fixture",
+    "attribution": "OutrixLM contributors; original AI-assisted project fixture",
+    "license_evidence": "See LICENSE.txt in this directory; fixture offered under CC0-1.0",
+    "reviewed": true,
+    "category": "english",
+    "language": "en",
+    "sha256": "470241a3e9d8d3cd6652848c474c03e00dc5699e6c68849e7c145cc1509b1450"
+  },
+  {
+    "id": "original-programming-starter",
+    "path": "programming.jsonl",
+    "license": "CC0-1.0",
+    "origin": "Original OutrixLM Phase 7 educational fixture",
+    "attribution": "OutrixLM contributors; original AI-assisted project fixture",
+    "license_evidence": "See LICENSE.txt in this directory; fixture offered under CC0-1.0",
+    "reviewed": true,
+    "category": "programming",
+    "language": "en",
+    "sha256": "9729a0e547ae4fbeb085cc83a15c4943b7399075b814b116282799b6c0830f2a"
+  }
+]

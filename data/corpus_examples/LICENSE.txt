@@ -1,0 +1,4 @@
+The original educational text and code examples in english.jsonl and programming.jsonl are offered under CC0 1.0 Universal by OutrixLM contributors, to the extent they hold rights.
+SPDX-License-Identifier: CC0-1.0
+Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+This fixture is a pipeline demonstration, not a large training dataset.

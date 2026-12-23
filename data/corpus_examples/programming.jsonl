@@ -1,0 +1,40 @@
+{"text": "Python dictionaries associate keys with values. Use get when a missing key has an expected default.\ncounts = {'apple': 3, 'pear': 2}\nprint(counts.get('plum', 0))"}
+{"text": "Linear search examines each item in order and stops when a match appears.\ndef find(items, target):\n    for index, value in enumerate(items):\n        if value == target:\n            return index\n    return -1"}
+{"text": "A context manager closes a file when the block ends, including when an exception occurs.\nwith open('notes.txt', encoding='utf-8') as stream:\n    first_line = stream.readline()"}
+{"text": "Define a function for a repeated calculation. The caller supplies values and receives its result.\ndef rectangle_area(width, height):\n    return width * height"}
+{"text": "A stack removes the most recently added item first. A Python list can act as a stack for simple programs.\nstack = []\nstack.append('draft')\nstack.append('review')\nnext_task = stack.pop()"}
+{"text": "Use a set to track unique values when insertion order is not required.\nsubjects = {'math', 'science'}\nsubjects.add('math')\nassert len(subjects) == 2"}
+{"text": "An iterator produces values one at a time. A generator can avoid creating a large list in memory.\ndef even_values(limit):\n    for value in range(0, limit, 2):\n        yield value"}
+{"text": "An SQL query restricts results using a WHERE condition. Use placeholders in application code for user-provided values.\nSELECT title FROM books WHERE available = 1;"}
+{"text": "A class combines state and methods. The initializer gives each instance its own starting state.\nclass CounterBox:\n    def __init__(self):\n        self.value = 0\n    def advance(self):\n        self.value += 1"}
+{"text": "A test describes expected behavior. A boundary case is useful when an input is empty.\nassert sum([]) == 0\nassert sum([2, 4]) == 6"}
+{"text": "Recursion solves smaller instances of a problem until a base case is reached.\ndef triangular(n):\n    if n == 0:\n        return 0\n    return n + triangular(n - 1)"}
+{"text": "A queue can use collections.deque because removing from the front is efficient.\nfrom collections import deque\nqueue = deque(['first', 'second'])\nitem = queue.popleft()"}
+{"text": "An array index identifies a position. In C, an array with three elements has valid indices zero, one and two.\nint values[3] = {4, 7, 9};\nint middle = values[1];"}
+{"text": "Use a loop to compute a running total. The initial value must represent an empty sum.\nint total = 0;\nfor (int i = 0; i < 4; ++i) {\n    total += i;\n}"}
+{"text": "An exception handler can recover from an expected input error without catching unrelated errors.\ntry:\n    amount = int('eight')\nexcept ValueError:\n    amount = None"}
+{"text": "Sorting makes repeated lookups easier when an algorithm requires ordered data.\nvalues = [9, 1, 6, 2]\nordered = sorted(values)\nassert ordered == [1, 2, 6, 9]"}
+{"text": "The JOIN operation relates rows from different tables using a matching key.\nSELECT students.name, courses.title FROM students JOIN courses ON students.course_id = courses.id;"}
+{"text": "Separating a calculation from input and output makes it easier to test.\ndef celsius_to_kelvin(celsius):\n    return celsius + 273.15"}
+{"text": "An immutable tuple can represent a pair of coordinates without permitting item replacement.\npoint = (3, 5)\nx, y = point"}
+{"text": "Use enumerate when a loop needs both a position and the item at that position.\nfor index, name in enumerate(['red', 'blue']):\n    print(index, name)"}
+{"text": "Binary search discards half of a sorted search interval on each comparison.\ndef contains(items, target):\n    low, high = 0, len(items)\n    while low < high:\n        mid = (low + high) // 2\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid\n    return low < len(items) and items[low] == target"}
+{"text": "A dictionary comprehension builds a mapping from an iterable.\nsquares = {n: n * n for n in range(5)}\nassert squares[4] == 16"}
+{"text": "An interface describes operations that a caller can use without knowing their implementation.\ninterface Shape {\n    double area();\n}"}
+{"text": "A primary key identifies a row uniquely. A foreign key refers to an existing key in a related table.\nCREATE TABLE rooms (id INTEGER PRIMARY KEY, name TEXT NOT NULL);"}
+{"text": "Read a stream in fixed-size chunks when a whole file may be too large for memory.\nwith open('input.dat', 'rb') as stream:\n    while block := stream.read(4096):\n        print(len(block))"}
+{"text": "Use a Boolean condition to choose between branches.\nint larger(int a, int b) {\n    return a > b ? a : b;\n}"}
+{"text": "A data class can store related values and provide an initializer automatically.\nfrom dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int"}
+{"text": "String slicing selects a subsection using start and stop offsets. The stop offset is excluded.\nword = 'planet'\nassert word[1:4] == 'lan'"}
+{"text": "Test an empty sequence before computing its largest item, since max needs an element.\ndef largest(values):\n    return max(values) if values else None"}
+{"text": "Use a separate random number generator when a simulation needs reproducible samples.\nimport random\nrng = random.Random(17)\nvalue = rng.randrange(10)"}
+{"text": "An index on a frequently searched database column can speed up lookup, with extra storage and update cost.\nCREATE INDEX books_title_idx ON books(title);"}
+{"text": "Type annotations document expected argument and return types. They do not automatically validate every call.\ndef length_of(label: str) -> int:\n    return len(label)"}
+{"text": "An HTML button should have a descriptive label so the user knows its action.\n<button type='submit'>Save changes</button>"}
+{"text": "CSS grid arranges content into rows and columns. A responsive layout can adapt the number of columns to available space.\n.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }"}
+{"text": "A JSON object represents named fields, while a JSON array represents an ordered sequence.\nimport json\nrecord = json.loads('{\"title\": \"Notes\", \"pages\": 12}')"}
+{"text": "Use integer division and remainder to break a duration into minutes and seconds.\ndef duration_parts(seconds):\n    return divmod(seconds, 60)"}
+{"text": "An assertion is useful in a test for invariants that should always hold.\nitems = ['a', 'b']\nassert len(items) == 2"}
+{"text": "An empty list is false in a Python Boolean context. Avoid indexing a list until you know it contains an item.\nif tasks := ['review']:\n    print(tasks[0])"}
+{"text": "A C pointer stores an address. Dereferencing a pointer to a valid object accesses that object's value.\nint score = 12;\nint *address = &score;\nint copy = *address;"}
+{"text": "An HTTP status code conveys the result of a request. A successful retrieval can return status 200, while a missing resource can return 404."}

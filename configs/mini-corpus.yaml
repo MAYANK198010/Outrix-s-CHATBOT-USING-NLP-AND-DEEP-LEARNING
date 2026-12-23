@@ -1,0 +1,7 @@
+# Optional later experiment; use only after the Nano profile is stable.
+vocab_size: 8192
+context_length: 256
+n_layers: 6
+n_heads: 6
+d_model: 192
+dropout: 0.1

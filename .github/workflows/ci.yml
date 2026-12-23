@@ -34,3 +34,10 @@ jobs:
       - run: python -m outrixlm.inference generate --device cpu --threads 2 --checkpoint checkpoints/ci/best.pt --tokenizer tokenizer/artifacts/ci.json --prompt "Hello world" --max-new-tokens 4 --seed 42
       - run: python -m outrixlm.inference evaluate --device cpu --threads 2 --checkpoint checkpoints/ci/best.pt --tokenizer tokenizer/artifacts/ci.json --dataset data/processed/ci-demo
       - run: python -m outrixlm.inference benchmark --device cpu --threads 2 --checkpoint checkpoints/ci/best.pt --tokenizer tokenizer/artifacts/ci.json --prompt "Hello world" --max-new-tokens 4 --warmup 1 --repeats 2
+      - run: python -m outrixlm.corpus --manifest data/corpus_examples/sources.json --seed outrix-corpus-starter --output data/processed/ci-corpus
+      - run: python -m outrixlm.tokenizer train --dataset data/processed/ci-corpus --output tokenizer/artifacts/ci-corpus.json --vocab-size 4096 --max-bytes 1000000
+      - run: python -m outrixlm.pretrain cache --dataset data/processed/ci-corpus --tokenizer tokenizer/artifacts/ci-corpus.json --output data/processed/ci-cache
+      - run: python -m outrixlm.pretrain plan --dataset data/processed/ci-corpus --tokenizer tokenizer/artifacts/ci-corpus.json --token-cache data/processed/ci-cache --config configs/nano-corpus.yaml --profile configs/training/corpus-xpu.yaml
+      - run: python -m outrixlm.train --device cpu --config configs/nano-corpus.yaml --profile configs/training/smoke.yaml --dataset data/processed/ci-corpus --tokenizer tokenizer/artifacts/ci-corpus.json --token-cache data/processed/ci-cache --run-dir checkpoints/ci-corpus --stop-after 2
+      - run: python -m outrixlm.train --device cpu --config configs/nano-corpus.yaml --profile configs/training/smoke.yaml --dataset data/processed/ci-corpus --tokenizer tokenizer/artifacts/ci-corpus.json --token-cache data/processed/ci-cache --run-dir checkpoints/ci-corpus --resume
+      - run: python -m outrixlm.inference evaluate --device cpu --threads 2 --checkpoint checkpoints/ci-corpus/best.pt --tokenizer tokenizer/artifacts/ci-corpus.json --dataset data/processed/ci-corpus

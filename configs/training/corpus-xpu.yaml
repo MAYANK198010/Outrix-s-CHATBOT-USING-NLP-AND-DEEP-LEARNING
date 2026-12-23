@@ -1,0 +1,14 @@
+# Intel Arc shared RAM: one microbatch, test 25 steps first.
+batch_size: 1
+sequence_length: 128
+gradient_accumulation: 8
+max_steps: 1000
+warmup_steps: 50
+eval_every: 50
+eval_batches: 64
+checkpoint_every: 25
+log_every: 10
+threads: 8
+precision: fp32
+deterministic: false
+min_available_mb: 1024

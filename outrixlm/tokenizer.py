@@ -1,6 +1,7 @@
 """Deterministic byte-level BPE, implemented using the standard library."""
 import argparse
 import hashlib
+import heapq
 import json
 import re
 from collections import Counter
@@ -128,28 +129,67 @@ def train(texts, vocab_size=4096, min_frequency=2, max_bytes=1_000_000):
         break
     if not used:
         raise ValueError("Empty training corpus")
-    merges = []
-    while BASE + len(merges) < vocab_size:
-        pairs = Counter()
-        for seq, count in words.items():
-            for pair in zip(seq, seq[1:]):
-                pairs[pair] += count
-        if not pairs:
-            break
-        pair = min(pairs, key=lambda p: (-pairs[p], p))
-        if pairs[pair] < min_frequency:
-            break
-        token = BASE + len(merges)
-        updated = Counter()
-        for seq, count in words.items():
-            updated[merge(seq, pair, token)] += count
-        words = updated
-        merges.append(pair)
+    merges, token_count = indexed_merges(words, vocab_size, min_frequency)
     obj = ByteBPE(merges)
     return obj, {"documents_seen": documents, "training_bytes": used,
                  "target_vocab_size": vocab_size, "actual_vocab_size": obj.vocab_size,
                  "min_frequency": min_frequency, "max_bytes": max_bytes,
-                 "training_tokens": sum(len(seq)*count for seq,count in words.items())}
+                 "training_tokens": token_count}
+
+
+def indexed_merges(words, vocab_size, min_frequency):
+    """Weighted pair index: only revisit chunks containing the chosen pair.
+
+    Same tie-break and non-overlapping merge semantics as the original trainer.
+    Periodically compact the lazy heap to bound stale entries.
+    """
+    sequences = list(words)
+    weights = list(words.values())
+    counts = Counter()
+    owners = {}
+    for index, seq in enumerate(sequences):
+        for pair, multiplicity in Counter(zip(seq, seq[1:])).items():
+            counts[pair] += multiplicity * weights[index]
+            owners.setdefault(pair, set()).add(index)
+    heap = [(-count, pair) for pair, count in counts.items()]
+    heapq.heapify(heap)
+    merges = []
+    while heap and BASE + len(merges) < vocab_size:
+        negative, pair = heapq.heappop(heap)
+        if counts.get(pair, 0) != -negative:
+            continue
+        if -negative < min_frequency:
+            break
+        token = BASE + len(merges)
+        changed = set()
+        for index in list(owners[pair]):
+            old = sequences[index]
+            new = merge(old, pair, token)
+            sequences[index] = new
+            before = Counter(zip(old, old[1:]))
+            after = Counter(zip(new, new[1:]))
+            for affected in before.keys() | after.keys():
+                delta = after[affected] - before[affected]
+                if not delta:
+                    continue
+                changed.add(affected)
+                counts[affected] += delta * weights[index]
+                if not before[affected]:
+                    owners.setdefault(affected, set()).add(index)
+                elif not after[affected]:
+                    owners[affected].remove(index)
+                if counts[affected] == 0:
+                    del counts[affected]
+                    del owners[affected]
+        merges.append(pair)
+        for affected in changed:
+            if affected in counts:
+                heapq.heappush(heap, (-counts[affected], affected))
+        if len(heap) > 4 * len(counts) + 1024:
+            heap = [(-count, p) for p, count in counts.items()]
+            heapq.heapify(heap)
+    return merges, sum(len(seq) * count for seq, count in zip(sequences, weights))
+
 
 def training_texts(directory):
     directory = Path(directory)
@@ -159,7 +199,9 @@ def training_texts(directory):
         if hashlib.file_digest(stream, "sha256").hexdigest() != manifest["sha256"]["train"]:
             raise ValueError("Training split hash mismatch")
         stream.seek(0)
-        for line in stream:
+        while line := stream.readline(12_004_097):
+            if len(line) > 12_004_096:
+                raise ValueError("Oversized training record")
             row = json.loads(line)
             if not isinstance(row.get("text"), str):
                 raise ValueError("Invalid training record")
@@ -184,7 +226,14 @@ def main():
     dec.add_argument("--ids", nargs="+", type=int, required=True)
     args = parser.parse_args()
     if args.command == "train":
-        obj, stats = train(training_texts(args.dataset), args.vocab_size, args.min_frequency, args.max_bytes)
+        dataset = Path(args.dataset)
+        manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
+        obj, stats = train(training_texts(dataset), args.vocab_size, args.min_frequency, args.max_bytes)
+        with (dataset / "train.jsonl").open("rb") as stream:
+            verified = hashlib.file_digest(stream, "sha256").hexdigest()
+        if verified != manifest["sha256"]["train"]:
+            raise ValueError("Training split changed during tokenizer fitting")
+        stats["training_split_sha256"] = verified
         obj.save(args.output, stats)
         print(json.dumps(stats, indent=2))
     elif args.command == "encode":

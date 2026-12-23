@@ -1,0 +1,2 @@
+# Source hashes must match on Windows and Linux.
+data/corpus_examples/*.jsonl text eol=lf

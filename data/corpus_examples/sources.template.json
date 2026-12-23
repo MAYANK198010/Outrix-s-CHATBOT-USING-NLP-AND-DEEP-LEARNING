@@ -1,0 +1,26 @@
+[
+  {
+    "id": "english-reviewed-v1",
+    "path": "english.jsonl",
+    "license": "REPLACE_WITH_VERIFIED_SPDX_LICENSE",
+    "origin": "REPLACE_WITH_SOURCE_URL_AND_REVISION",
+    "attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION",
+    "license_evidence": "REPLACE_WITH_LICENSE_URL_OR_LOCAL_NOTICE_REFERENCE",
+    "reviewed": false,
+    "category": "english",
+    "language": "en",
+    "sha256": "REPLACE_WITH_SHA256"
+  },
+  {
+    "id": "programming-reviewed-v1",
+    "path": "programming.jsonl",
+    "license": "REPLACE_WITH_VERIFIED_SPDX_LICENSE",
+    "origin": "REPLACE_WITH_SOURCE_URL_AND_REVISION",
+    "attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION",
+    "license_evidence": "REPLACE_WITH_LICENSE_URL_OR_LOCAL_NOTICE_REFERENCE",
+    "reviewed": false,
+    "category": "programming",
+    "language": "en",
+    "sha256": "REPLACE_WITH_SHA256"
+  }
+]

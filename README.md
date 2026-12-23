@@ -52,7 +52,7 @@ Run `python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json` afte
 
 ## Roadmap
 
-Phase 5 implements pretraining and Phase 6 implements local inference and held-out test evaluation. Larger reviewed datasets, instruction tuning, quantization and UI integration follow in later phases.
+Phase 5 implements pretraining and Phase 6 implements local inference and held-out test evaluation. Phase 7 adds reviewed-corpus ingestion and scalable local pretraining. Instruction tuning, quantization and UI integration follow in later phases.
 
 ## Phase 4.1: hardware diagnostics
 
@@ -65,3 +65,7 @@ Train OutrixLM from scratch on the prepared dataset with `python -m outrixlm.tra
 ## Phase 6: inference and evaluation
 
 Load a Phase 5 checkpoint using `python -m outrixlm.inference generate --checkpoint checkpoints/demo-smoke/best.pt --tokenizer tokenizer/artifacts/demo.json --device cpu --prompt "A Python function"`. The `chat`, `evaluate` and `benchmark` commands run on the same trained weights. See [inference documentation](inference/README.md) for exact PowerShell commands, security, sampling and CPU/XPU comparisons.
+
+## Phase 7: corpus expansion and pretraining
+
+Use the [Phase 7 guide](docs/phase7.md) for reviewed source manifests, streaming quality reports, indexed BPE training, persistent verified token caches, laptop model/training profiles and non-destructive PowerShell commands. The original 80-document CC0 starter is a pipeline test, not a large external corpus.

@@ -1,0 +1,14 @@
+# Intel Core Ultra 5 125H: conservative FP32 CPU run.
+batch_size: 1
+sequence_length: 64
+gradient_accumulation: 4
+max_steps: 1000
+warmup_steps: 50
+eval_every: 50
+eval_batches: 64
+checkpoint_every: 25
+log_every: 10
+threads: 8
+precision: fp32
+deterministic: true
+min_available_mb: 1024

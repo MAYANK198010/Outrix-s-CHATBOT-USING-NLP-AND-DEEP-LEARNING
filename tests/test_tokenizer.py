@@ -52,3 +52,33 @@ def test_dataset_integrity(tmp_path):
 def test_invalid_merge():
     with pytest.raises(ValueError):
         ByteBPE([(BOS, 1)])
+
+
+def test_indexed_training_matches_original_reference():
+    from collections import Counter
+    import random
+    from outrixlm.tokenizer import chunks, merge
+    rng = random.Random(7)
+    words = ["banana", "aaaaaaa", "ababab", "café", "你好", " "]
+    for _ in range(8):
+        texts = [" ".join(rng.choices(words, k=rng.randrange(5, 30))) for _ in range(10)]
+        seqs = Counter(tuple(raw) for text in texts for raw in chunks(text))
+        expected = []
+        while BASE + len(expected) < 340:
+            pairs = Counter()
+            for seq, weight in seqs.items():
+                for pair in zip(seq, seq[1:]):
+                    pairs[pair] += weight
+            if not pairs:
+                break
+            pair = min(pairs, key=lambda p: (-pairs[p], p))
+            if pairs[pair] < 2:
+                break
+            updated = Counter()
+            for seq, weight in seqs.items():
+                updated[merge(seq, pair, BASE + len(expected))] += weight
+            seqs = updated
+            expected.append(pair)
+        tokenizer, stats = train(texts, 340)
+        assert tokenizer.merges == expected
+        assert stats["training_tokens"] == sum(len(s) * n for s, n in seqs.items())

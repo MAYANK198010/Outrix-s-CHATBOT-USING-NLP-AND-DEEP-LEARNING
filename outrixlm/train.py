@@ -177,7 +177,7 @@ def emit(run_dir, event):
 
 
 def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu",
-          fallback=False, resume=False, stop_after=None):
+          fallback=False, resume=False, stop_after=None, token_cache=None):
     """Train from scratch or resume at the last complete optimizer update."""
     run_dir = Path(run_dir)
     if resume and not (run_dir / "latest.pt").is_file():
@@ -208,8 +208,16 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
         run_dir.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix=".tokens-", dir=run_dir.parent) as temp, ExitStack() as stack:
             temp = Path(temp)
-            splits = {s: tokenize_split(dataset, s, tokenizer, temp / f"{s}.u16")
-                      for s in ("train", "validation")}
+            if token_cache is None:
+                splits = {s: tokenize_split(dataset, s, tokenizer, temp / f"{s}.u16")
+                          for s in ("train", "validation")}
+            else:
+                from outrixlm.pretrain import verify_cache
+                metadata = verify_cache(dataset, tokenizer_path, token_cache)
+                if metadata["tokenizer_sha256"] != tokenizer_hash:
+                    raise ValueError("Tokenizer changed while loading cache")
+                splits = metadata["splits"]
+                temp = Path(token_cache)
             data = stack.enter_context(TokenBlocks(temp / "train.u16", config.sequence_length))
             val = stack.enter_context(TokenBlocks(temp / "validation.u16", config.sequence_length))
             identity = {"model": asdict(model_config), "training": asdict(config),
@@ -302,6 +310,7 @@ def main():
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--tokenizer", required=True)
     parser.add_argument("--run-dir", required=True)
+    parser.add_argument("--token-cache", help="Reuse verified Phase 7 train/validation streams")
     parser.add_argument("--device", choices=("cpu", "xpu", "cuda", "auto"), default="cpu")
     parser.add_argument("--fallback", action="store_true")
     parser.add_argument("--precision", choices=("fp32", "bf16", "fp16"))
@@ -313,7 +322,7 @@ def main():
         if args.precision:
             config = replace(config, precision=args.precision)
         result = train(ModelConfig.load(args.config), config, args.dataset, args.tokenizer,
-                       args.run_dir, args.device, args.fallback, args.resume, args.stop_after)
+                       args.run_dir, args.device, args.fallback, args.resume, args.stop_after, args.token_cache)
         if result["status"] == "paused_low_memory":
             raise SystemExit(2)
     except KeyboardInterrupt:
