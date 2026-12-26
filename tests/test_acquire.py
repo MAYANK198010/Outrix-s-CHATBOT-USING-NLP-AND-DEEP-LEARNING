@@ -134,7 +134,14 @@ def test_wrong_license_aborts_atomic_export(tmp_path):
 @pytest.mark.parametrize("name", ["root/../escape", "/absolute", "root/./file", "root\\escape"])
 def test_reject_unsafe_archive_paths(tmp_path, name):
     p = tmp_path / "archive.zip"
-    write_zip(p, {name: "data"})
+    if "\\" in name:
+        # The writer normalizes backslashes on Windows. Modify the equal-length
+        # local and central directory names to exercise the real malformed ZIP.
+        valid_name = name.replace("\\", "/")
+        write_zip(p, {valid_name: "data"})
+        p.write_bytes(p.read_bytes().replace(valid_name.encode(), name.encode()))
+    else:
+        write_zip(p, {name: "data"})
     with zipfile.ZipFile(p) as archive, pytest.raises(ValueError, match="Unsafe"):
         module.archive_members(archive)
 

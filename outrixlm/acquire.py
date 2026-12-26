@@ -111,7 +111,9 @@ def archive_members(archive):
         raise ValueError("Archive exceeds unpacked limits")
     files, roots = {}, set()
     for info in infos:
-        name = info.filename
+        # ZipInfo normalizes Windows separators and truncates NUL in filename.
+        # Inspect its original archive name before either transformation.
+        name = info.orig_filename
         if ("\\" in name or "\x00" in name or name.startswith("/") or
                 any(p in ("", ".", "..") for p in name.rstrip("/").split("/"))):
             raise ValueError("Unsafe archive path")
