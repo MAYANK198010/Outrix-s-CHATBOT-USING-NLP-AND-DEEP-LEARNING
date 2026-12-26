@@ -1,6 +1,6 @@
 """Read-only inference, held-out evaluation and benchmarking of trained OutrixLM."""
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 import hashlib
 import os
@@ -15,6 +15,8 @@ import unicodedata
 import torch
 
 from outrixlm.config import ModelConfig
+from outrixlm.instruction_data import (InstructionBlocks, OBJECTIVE, TEMPLATE, manifest_info,
+                                       prompt_text, tokenize_instructions)
 from outrixlm.device import resolve_device
 from outrixlm.model import OutrixLM
 from outrixlm.tokenizer import ByteBPE, BOS, EOS, PAD, UNK
@@ -89,6 +91,9 @@ def load_model(checkpoint, tokenizer_path, device):
     identity = payload.get("identity")
     if not isinstance(identity, dict) or not isinstance(identity.get("model"), dict):
         raise ValueError("Missing model identity")
+    if identity.get("objective") is not None and (identity.get("objective") != OBJECTIVE
+                                                 or identity.get("template") != TEMPLATE):
+        raise ValueError("Unsupported checkpoint instruction objective/template")
     with Path(tokenizer_path).open("rb") as stream:
         raw = stream.read(16 * 1024**2 + 1)
     if len(raw) > 16 * 1024**2:
@@ -215,10 +220,30 @@ def generate_text(loaded, prompt, config):
     return generate_ids(loaded, prompt_ids(loaded.tokenizer, prompt), config)
 
 
+def respond(loaded, user, config):
+    """Generate a single assistant continuation using the exact training template."""
+    if loaded.identity.get("objective") != OBJECTIVE or loaded.identity.get("template") != TEMPLATE:
+        raise ValueError("respond requires a Phase 8 instruction-tuned checkpoint")
+    ids = prompt_ids(loaded.tokenizer, prompt_text(user))
+    room = loaded.identity["training"]["sequence_length"] - len(ids) + 1
+    if room < 1:
+        raise ValueError("Instruction exceeds the fine-tuning sequence window")
+    effective = min(config.max_new_tokens, room)
+    result = generate_ids(loaded, ids, replace(config, max_new_tokens=effective))
+    result.update(template=TEMPLATE, requested_max_new_tokens=config.max_new_tokens,
+                  effective_max_new_tokens=effective)
+    return result
+
+
 def verify_evaluation_manifest(loaded, directory):
     """Bind evaluation to the Phase 5 train/validation provenance, not arbitrary training text."""
     directory = Path(directory)
-    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    if loaded.identity.get("objective") == OBJECTIVE:
+        manifest, fingerprint = manifest_info(directory)
+        if fingerprint != loaded.identity["instruction_manifest_sha256"]:
+            raise ValueError("Instruction dataset manifest provenance mismatch")
+    else:
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     if not isinstance(manifest, dict) or manifest.get("schema_version") != 1:
         raise ValueError("Unsupported dataset manifest")
     for split in ("train", "validation"):
@@ -242,14 +267,24 @@ def evaluate(loaded, directory, batch_size=1, sequence_length=None):
     if batch_size * seq * loaded.tokenizer.vocab_size > 64_000_000:
         raise ValueError("Evaluation logits would exceed the local memory budget; reduce batch size or sequence length")
     verify_evaluation_manifest(loaded, directory)
+    is_sft = loaded.identity.get("objective") == OBJECTIVE
+    if is_sft and seq != loaded.identity["training"]["sequence_length"]:
+        raise ValueError("Instruction evaluation must use the training sequence length")
     with tempfile.TemporaryDirectory(prefix="outrix-eval-") as temp:
         path = Path(temp) / "test.u16"
-        source = tokenize_split(directory, "test", loaded.tokenizer, path, allow_test=True)
+        if is_sft:
+            source = tokenize_instructions(directory, "test", loaded.tokenizer, seq, path, allow_test=True)
+            if source["manifest_sha256"] != loaded.identity["instruction_manifest_sha256"]:
+                raise ValueError("Instruction dataset changed during evaluation")
+            block_type = InstructionBlocks
+        else:
+            source = tokenize_split(directory, "test", loaded.tokenizer, path, allow_test=True)
+            block_type = TokenBlocks
         loss_sum = 0.0
         count = correct = 0
         sync(loaded.device)
         start = time.perf_counter()
-        with TokenBlocks(path, seq) as data:
+        with block_type(path, seq) as data:
             for i in range(0, len(data), batch_size):
                 indices = range(i, min(i + batch_size, len(data)))
                 x, y = data.batch(indices, loaded.device)
@@ -262,9 +297,11 @@ def evaluate(loaded, directory, batch_size=1, sequence_length=None):
         sync(loaded.device)
         elapsed = max(time.perf_counter() - start, 1e-9)
     average = loss_sum / count
-    if count != source["tokens"] - 1 or not math.isfinite(average):
+    if count != source["tokens"] - (0 if is_sft else 1) or not math.isfinite(average):
         raise ValueError("Invalid test token count or non-finite loss")
-    return {"split": "test", "test_sha256": source["sha256"], "documents": source["documents"],
+    extra = {"objective": OBJECTIVE, "examples": source["examples"],
+             "skipped_overlength": source["skipped_overlength"]} if is_sft else {}
+    return {**extra, "split": "test", "test_sha256": source["sha256"], "documents": source["documents"],
             "test_tokens": count, "test_loss": average, "perplexity": perplexity(average),
             "next_token_accuracy": correct / count, "sequence_length": seq,
             "batch_size": batch_size, "seconds": elapsed, "tokens_per_second": count / elapsed}
@@ -297,6 +334,26 @@ def terminal_text(text):
 
 
 def chat(loaded, config):
+    if loaded.identity.get("objective") == OBJECTIVE:
+        print("OutrixLM instruction demo (single-turn; experimental answers may be unreliable).")
+        print("Commands: /exit, /reset. No conversation history is retained.")
+        while True:
+            try:
+                message = input("You: ")
+            except (EOFError, KeyboardInterrupt):
+                print("\nSession ended.")
+                return
+            if message.strip() == "/exit":
+                return
+            if message.strip() == "/reset":
+                print("No history to clear.")
+                continue
+            if not message.strip():
+                continue
+            try:
+                print("OutrixLM:", terminal_text(respond(loaded, message, config)["text"]))
+            except ValueError as exc:
+                print(f"Input/generation error: {exc}")
     print("OutrixLM base-model completion demo (not instruction-tuned; output may be unreliable).")
     print("Commands: /reset, /exit. Conversation exists only in this session.")
     history = [BOS]
@@ -340,7 +397,7 @@ def add_sampling(parser, *, benchmark_mode=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("generate", "chat", "evaluate", "benchmark"):
+    for name in ("generate", "respond", "chat", "evaluate", "benchmark"):
         sub = commands.add_parser(name)
         sub.add_argument("--checkpoint", required=True)
         sub.add_argument("--tokenizer", required=True)
@@ -349,7 +406,7 @@ def main(argv=None):
         sub.add_argument("--threads", type=int, default=8)
         if name != "evaluate":
             add_sampling(sub, benchmark_mode=name == "benchmark")
-        if name in ("generate", "benchmark"):
+        if name in ("generate", "respond", "benchmark"):
             sub.add_argument("--prompt", required=True)
         if name == "evaluate":
             sub.add_argument("--dataset", required=True)
@@ -382,6 +439,8 @@ def main(argv=None):
             return
         if args.command == "generate":
             result = generate_text(loaded, args.prompt, config)
+        elif args.command == "respond":
+            result = respond(loaded, args.prompt, config)
         elif args.command == "evaluate":
             result = evaluate(loaded, args.dataset, args.batch_size, args.sequence_length)
         else:

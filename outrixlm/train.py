@@ -177,8 +177,8 @@ def emit(run_dir, event):
 
 
 def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu",
-          fallback=False, resume=False, stop_after=None, token_cache=None):
-    """Train from scratch or resume at the last complete optimizer update."""
+          fallback=False, resume=False, stop_after=None, token_cache=None, *, sft_base=None):
+    """Train from scratch or fine-tune verified weights; resume at a complete update."""
     run_dir = Path(run_dir)
     if resume and not (run_dir / "latest.pt").is_file():
         raise FileNotFoundError("No latest.pt in run directory")
@@ -208,7 +208,21 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
         run_dir.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix=".tokens-", dir=run_dir.parent) as temp, ExitStack() as stack:
             temp = Path(temp)
-            if token_cache is None:
+            block_type = TokenBlocks
+            if sft_base is not None:
+                from outrixlm.instruction_data import (InstructionBlocks, OBJECTIVE, TEMPLATE,
+                                                       tokenize_instructions)
+                if token_cache is not None or sft_base.identity["tokenizer_sha256"] != tokenizer_hash:
+                    raise ValueError("SFT requires the original tokenizer and its own instruction streams")
+                if sft_base.model.config != model_config or sft_base.identity.get("objective") is not None:
+                    raise ValueError("SFT requires a matching pretrained base checkpoint")
+                splits = {s: tokenize_instructions(dataset, s, tokenizer, config.sequence_length,
+                                                   temp / f"{s}.u16")
+                          for s in ("train", "validation")}
+                if splits["train"]["manifest_sha256"] != splits["validation"]["manifest_sha256"]:
+                    raise ValueError("Instruction manifest changed during tokenization")
+                block_type = InstructionBlocks
+            elif token_cache is None:
                 splits = {s: tokenize_split(dataset, s, tokenizer, temp / f"{s}.u16")
                           for s in ("train", "validation")}
             else:
@@ -218,17 +232,26 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
                     raise ValueError("Tokenizer changed while loading cache")
                 splits = metadata["splits"]
                 temp = Path(token_cache)
-            data = stack.enter_context(TokenBlocks(temp / "train.u16", config.sequence_length))
-            val = stack.enter_context(TokenBlocks(temp / "validation.u16", config.sequence_length))
+            data = stack.enter_context(block_type(temp / "train.u16", config.sequence_length))
+            val = stack.enter_context(block_type(temp / "validation.u16", config.sequence_length))
             identity = {"model": asdict(model_config), "training": asdict(config),
                         "data": splits, "tokenizer_sha256": tokenizer_hash,
                         "torch": str(torch.__version__), "device": str(device),
                         "device_name": (getattr(torch, device.type).get_device_name(device)
                                         if device.type != "cpu" else "cpu")}
+            if sft_base is not None:
+                identity.update(objective=OBJECTIVE, template=TEMPLATE,
+                                base_checkpoint_sha256=sft_base.checkpoint_sha256,
+                                base_checkpoint_step=sft_base.step,
+                                instruction_manifest_sha256=splits["train"]["manifest_sha256"])
             random.seed(config.seed)
             torch.manual_seed(config.seed)
             sampler = torch.Generator(device="cpu").manual_seed(config.seed + 1)
-            model = OutrixLM(model_config).to(device)
+            if sft_base is None:
+                model = OutrixLM(model_config).to(device)
+            else:
+                # Verified base weights only. A fresh optimizer and schedule start at step zero.
+                model = sft_base.model.requires_grad_(True).to(device)
             optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate,
                                          weight_decay=config.weight_decay, foreach=False, fused=False)
             scaler = torch.amp.GradScaler(device.type, enabled=config.precision == "fp16")

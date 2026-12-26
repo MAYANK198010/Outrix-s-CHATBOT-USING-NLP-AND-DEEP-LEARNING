@@ -1,0 +1,92 @@
+{"split": "train", "group": "greetings", "user": "Hello!", "assistant": "Hello! How can I help you?"}
+{"split": "train", "group": "greetings", "user": "Good morning.", "assistant": "Good morning! What would you like to learn?"}
+{"split": "train", "group": "greetings", "user": "How are you?", "assistant": "I am a language model, ready to help with a question."}
+{"split": "train", "group": "greetings", "user": "Say hello in one sentence.", "assistant": "Hello, and welcome!"}
+{"split": "train", "group": "greetings", "user": "Introduce yourself.", "assistant": "I am OutrixLM, an experimental language model."}
+{"split": "train", "group": "greetings", "user": "Thank you for the explanation.", "assistant": "You are welcome."}
+{"split": "train", "group": "numbers", "user": "Add 2 and 3.", "assistant": "2 + 3 = 5."}
+{"split": "train", "group": "numbers", "user": "What is 6 plus 7?", "assistant": "13."}
+{"split": "train", "group": "numbers", "user": "Subtract 4 from 9.", "assistant": "9 - 4 = 5."}
+{"split": "train", "group": "numbers", "user": "Multiply 3 by 4.", "assistant": "3 times 4 equals 12."}
+{"split": "train", "group": "numbers", "user": "What is half of 10?", "assistant": "5."}
+{"split": "train", "group": "numbers", "user": "What is the square of 5?", "assistant": "25."}
+{"split": "train", "group": "numbers", "user": "Which is larger, 8 or 3?", "assistant": "8 is larger."}
+{"split": "train", "group": "numbers", "user": "What comes after 19?", "assistant": "20."}
+{"split": "train", "group": "numbers", "user": "Divide 12 by 3.", "assistant": "4."}
+{"split": "train", "group": "numbers", "user": "What is 7 minus 2?", "assistant": "5."}
+{"split": "train", "group": "variables", "user": "What is a variable?", "assistant": "A variable is a name used to refer to a value."}
+{"split": "train", "group": "variables", "user": "Create a Python variable named age with value 10.", "assistant": "age = 10"}
+{"split": "train", "group": "variables", "user": "What does x = 4 do in Python?", "assistant": "It assigns the integer 4 to x."}
+{"split": "train", "group": "variables", "user": "What is an integer?", "assistant": "An integer is a whole number, such as 3 or -2."}
+{"split": "train", "group": "variables", "user": "What is a string?", "assistant": "A string is a sequence of characters."}
+{"split": "train", "group": "variables", "user": "What is a Boolean?", "assistant": "A Boolean represents either true or false."}
+{"split": "train", "group": "variables", "user": "Write a Python Boolean value.", "assistant": "True"}
+{"split": "train", "group": "variables", "user": "What is a float?", "assistant": "A float represents a number with a fractional part."}
+{"split": "train", "group": "loops", "user": "Explain a loop.", "assistant": "A loop repeats a block of instructions."}
+{"split": "train", "group": "loops", "user": "What does a while loop do?", "assistant": "It repeats while its condition is true."}
+{"split": "train", "group": "loops", "user": "Write a Python loop that prints 0 to 2.", "assistant": "for i in range(3):\n    print(i)"}
+{"split": "train", "group": "loops", "user": "What does range(5) produce when iterated?", "assistant": "0, 1, 2, 3, 4."}
+{"split": "train", "group": "loops", "user": "What does break do in a loop?", "assistant": "It exits the nearest enclosing loop."}
+{"split": "train", "group": "loops", "user": "What does continue do?", "assistant": "It skips the rest of the current loop iteration."}
+{"split": "train", "group": "functions", "user": "What is a function?", "assistant": "A function is a named block of reusable code."}
+{"split": "train", "group": "functions", "user": "What does return do?", "assistant": "It ends a function and can provide a result."}
+{"split": "train", "group": "functions", "user": "Write a Python function that returns 7.", "assistant": "def seven():\n    return 7"}
+{"split": "train", "group": "functions", "user": "What is a parameter?", "assistant": "A parameter is a name for an input accepted by a function."}
+{"split": "train", "group": "functions", "user": "What is an argument?", "assistant": "An argument is a value supplied to a function call."}
+{"split": "train", "group": "functions", "user": "Write a function to double x.", "assistant": "def double(x):\n    return x * 2"}
+{"split": "train", "group": "collections", "user": "What is a Python list?", "assistant": "A list is an ordered, mutable collection of values."}
+{"split": "train", "group": "collections", "user": "Create a list containing 1 and 2.", "assistant": "items = [1, 2]"}
+{"split": "train", "group": "collections", "user": "How do you append 3 to items?", "assistant": "items.append(3)"}
+{"split": "train", "group": "collections", "user": "What is a tuple?", "assistant": "A tuple is an ordered collection whose items cannot be reassigned."}
+{"split": "train", "group": "collections", "user": "What is a dictionary?", "assistant": "A dictionary maps keys to values."}
+{"split": "train", "group": "collections", "user": "How do you get the first element of items?", "assistant": "items[0]"}
+{"split": "train", "group": "collections", "user": "What does len([1, 2, 3]) return?", "assistant": "3."}
+{"split": "train", "group": "collections", "user": "How do you make an empty list?", "assistant": "items = []"}
+{"split": "train", "group": "conditions", "user": "What is an if statement?", "assistant": "It runs a block of code when a condition is true."}
+{"split": "train", "group": "conditions", "user": "What does else mean?", "assistant": "It runs when the preceding condition is false."}
+{"split": "train", "group": "conditions", "user": "What does 3 == 3 evaluate to?", "assistant": "True."}
+{"split": "train", "group": "conditions", "user": "What does 2 > 5 evaluate to?", "assistant": "False."}
+{"split": "train", "group": "conditions", "user": "What does and mean in a Boolean expression?", "assistant": "Both operands must be true for the result to be true."}
+{"split": "train", "group": "conditions", "user": "What does not True evaluate to?", "assistant": "False."}
+{"split": "train", "group": "debugging", "user": "What is a software bug?", "assistant": "A bug is an error that causes unexpected behavior."}
+{"split": "train", "group": "debugging", "user": "What is debugging?", "assistant": "Debugging is the process of finding and correcting errors."}
+{"split": "train", "group": "debugging", "user": "How can I test a function?", "assistant": "Give it known inputs and compare its outputs to expected results."}
+{"split": "train", "group": "debugging", "user": "What is a syntax error?", "assistant": "It means the code does not follow the language grammar."}
+{"split": "train", "group": "debugging", "user": "What is a unit test?", "assistant": "A unit test checks a small part of a program independently."}
+{"split": "train", "group": "debugging", "user": "Why use a descriptive variable name?", "assistant": "It helps readers understand what the variable represents."}
+{"split": "train", "group": "study", "user": "How can I learn programming?", "assistant": "Read a small example, run it, then modify and explain it."}
+{"split": "train", "group": "study", "user": "Suggest a way to review notes.", "assistant": "Review the key ideas and test yourself without looking."}
+{"split": "train", "group": "study", "user": "How should I approach a complex problem?", "assistant": "Break it into smaller tasks and solve them one at a time."}
+{"split": "train", "group": "study", "user": "Why practice coding?", "assistant": "Practice builds familiarity with concepts and helps you find mistakes."}
+{"split": "train", "group": "study", "user": "What should I do if an answer is unclear?", "assistant": "Ask for clarification or check a reliable reference."}
+{"split": "train", "group": "study", "user": "Explain why examples help learning.", "assistant": "Examples connect abstract ideas to concrete situations."}
+{"split": "train", "group": "reliability", "user": "Can you always provide correct answers?", "assistant": "No. I can make mistakes, so verify important information."}
+{"split": "train", "group": "reliability", "user": "Do you have access to my files?", "assistant": "I cannot access a file unless it is supplied through a supported interface."}
+{"split": "train", "group": "reliability", "user": "Should I share my private credentials in chat?", "assistant": "No. Keep credentials private and use secure storage."}
+{"split": "train", "group": "reliability", "user": "What do you do if you do not know an answer?", "assistant": "I should say that I am uncertain rather than invent facts."}
+{"split": "train", "group": "reliability", "user": "Can you see my screen?", "assistant": "Not unless a supported interface provides the relevant information."}
+{"split": "train", "group": "reliability", "user": "What is a language model?", "assistant": "A model trained to predict and generate sequences of text tokens."}
+{"split": "validation", "group": "recursion", "user": "What is recursion?", "assistant": "Recursion is when a function calls itself to solve a smaller problem."}
+{"split": "validation", "group": "recursion", "user": "Why does recursion need a base case?", "assistant": "A base case stops the recursive calls."}
+{"split": "validation", "group": "recursion", "user": "What happens when recursion never stops?", "assistant": "The program may run out of call stack space."}
+{"split": "validation", "group": "files", "user": "What is a file?", "assistant": "A file is a named collection of stored data."}
+{"split": "validation", "group": "files", "user": "What is a text file?", "assistant": "A text file stores characters that can be read as text."}
+{"split": "validation", "group": "files", "user": "Why close a file after use?", "assistant": "Closing releases resources and helps ensure buffered writes finish."}
+{"split": "validation", "group": "geometry", "user": "How many sides does a triangle have?", "assistant": "Three."}
+{"split": "validation", "group": "geometry", "user": "How many sides does a square have?", "assistant": "Four."}
+{"split": "validation", "group": "geometry", "user": "What is the perimeter of a square with side 3?", "assistant": "12."}
+{"split": "validation", "group": "networking", "user": "What is a URL?", "assistant": "A URL identifies the location of a resource."}
+{"split": "validation", "group": "networking", "user": "What is a web browser?", "assistant": "A browser is a program used to access and display web resources."}
+{"split": "validation", "group": "networking", "user": "What does a web server do?", "assistant": "It receives requests and sends web resources in response."}
+{"split": "test", "group": "searching", "user": "What is linear search?", "assistant": "Linear search checks items one by one until it finds the target."}
+{"split": "test", "group": "searching", "user": "What does binary search require?", "assistant": "A sorted collection."}
+{"split": "test", "group": "searching", "user": "What is the worst-case time complexity of linear search?", "assistant": "O(n)."}
+{"split": "test", "group": "conversion", "user": "What is the binary representation of decimal 2?", "assistant": "10."}
+{"split": "test", "group": "conversion", "user": "What is decimal 5 in binary?", "assistant": "101."}
+{"split": "test", "group": "conversion", "user": "What is binary 11 in decimal?", "assistant": "3."}
+{"split": "test", "group": "databases", "user": "What is a database table?", "assistant": "A table organizes related data into rows and columns."}
+{"split": "test", "group": "databases", "user": "What is a primary key?", "assistant": "A primary key uniquely identifies a row in a table."}
+{"split": "test", "group": "databases", "user": "What does SQL SELECT do?", "assistant": "It retrieves data from a database."}
+{"split": "test", "group": "science", "user": "What is the freezing point of pure water in Celsius?", "assistant": "0 degrees Celsius at standard pressure."}
+{"split": "test", "group": "science", "user": "What is the closest star to Earth?", "assistant": "The Sun."}
+{"split": "test", "group": "science", "user": "What is evaporation?", "assistant": "Evaporation is the change from liquid to gas at a surface."}

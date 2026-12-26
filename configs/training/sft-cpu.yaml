@@ -1,0 +1,19 @@
+# Nano v1: fresh SFT run with response-only targets. Keep the base checkpoint unchanged.
+batch_size: 1
+sequence_length: 128
+gradient_accumulation: 4
+max_steps: 300
+warmup_steps: 20
+learning_rate: 0.0003
+min_lr_ratio: 0.1
+weight_decay: 0.01
+grad_clip: 1.0
+eval_every: 25
+eval_batches: 64
+checkpoint_every: 25
+log_every: 10
+threads: 4
+seed: 42
+precision: fp32
+deterministic: true
+min_available_mb: 1024

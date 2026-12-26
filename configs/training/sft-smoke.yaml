@@ -1,0 +1,15 @@
+batch_size: 1
+sequence_length: 128
+gradient_accumulation: 1
+max_steps: 4
+warmup_steps: 1
+learning_rate: 0.0003
+eval_every: 2
+eval_batches: 4
+checkpoint_every: 2
+log_every: 1
+threads: 2
+seed: 42
+precision: fp32
+deterministic: true
+min_available_mb: 0

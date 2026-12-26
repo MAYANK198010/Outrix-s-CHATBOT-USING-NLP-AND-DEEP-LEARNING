@@ -1,6 +1,6 @@
 # OutrixLM
 
-CPU-first self-trained decoder-only Transformer project. The architecture, local pretraining, trained-checkpoint inference and held-out evaluation are implemented. Trained weights are generated locally; instruction tuning is planned.
+CPU-first self-trained decoder-only Transformer project. The architecture, local pretraining, trained-checkpoint inference and held-out evaluation are implemented. Trained weights are generated locally; Phase 8 adds response-only single-turn instruction fine-tuning.
 
 ## Windows setup (PowerShell)
 
@@ -52,7 +52,7 @@ Run `python main.py --device cpu --tokenizer tokenizer/artifacts/demo.json` afte
 
 ## Roadmap
 
-Phase 5 implements pretraining and Phase 6 implements local inference and held-out test evaluation. Phase 7 adds reviewed-corpus ingestion and scalable local pretraining. Instruction tuning, quantization and UI integration follow in later phases.
+Phase 5 implements pretraining and Phase 6 implements local inference and held-out test evaluation. Phase 7 adds reviewed-corpus ingestion and scalable local pretraining. Phase 8 adds supervised instruction fine-tuning; quantization and UI integration follow in later phases.
 
 ## Phase 4.1: hardware diagnostics
 
@@ -73,3 +73,7 @@ Use the [Phase 7 guide](docs/phase7.md) for reviewed source manifests, streaming
 ## Phase 7.1: automated corpus acquisition
 
 Use [Phase 7.1](docs/phase7.1.md) for pinned, reviewed English and Python sources, license notice and manifest generation, file-grouped deduplication/splitting, and the Intel Arc low-memory profile. Run `python -m outrixlm.acquire --list` to inspect the registry; existing environments and artifacts are unchanged.
+
+## Phase 8: supervised instruction fine-tuning
+
+See [Phase 8](docs/phase8.md) for reviewed single-turn examples, response-only loss, a fresh optimizer initialized from the verified base checkpoint, CPU/XPU profiles, independent resumable checkpoints, validation comparisons, held-out instruction evaluation and template-aware chat. The small starter is an experimental learning corpus; it does not establish general chatbot or reasoning quality.

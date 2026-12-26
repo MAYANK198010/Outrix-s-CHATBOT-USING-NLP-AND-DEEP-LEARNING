@@ -1,0 +1,12 @@
+[
+  {
+    "id": "outrix-instruction-starter",
+    "path": "starter.jsonl",
+    "license": "CC0-1.0",
+    "origin": "Original educational examples created for OutrixLM Phase 8",
+    "attribution": "OutrixLM contributors (AI-assisted original examples)",
+    "license_evidence": "data/instruction_examples/README.md; CC0-1.0",
+    "reviewed": true,
+    "sha256": "29a5fb13685290ee90ebc6d48c03f19d62822d3856d82804ca6a5e8ad62b7f96"
+  }
+]
