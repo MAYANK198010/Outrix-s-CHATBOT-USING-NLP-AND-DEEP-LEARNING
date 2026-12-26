@@ -77,3 +77,7 @@ Use [Phase 7.1](docs/phase7.1.md) for pinned, reviewed English and Python source
 ## Phase 8: supervised instruction fine-tuning
 
 See [Phase 8](docs/phase8.md) for reviewed single-turn examples, response-only loss, a fresh optimizer initialized from the verified base checkpoint, CPU/XPU profiles, independent resumable checkpoints, validation comparisons, held-out instruction evaluation and template-aware chat. The small starter is an experimental learning corpus; it does not establish general chatbot or reasoning quality.
+
+## Phase 8.3: Nano v2 scaling
+
+Follow the [Nano v2 guide](docs/phase8.3.md) for expanded pinned licensed sources, balanced train-only BPE, 6.9M/8.55M parameter candidates, memory-aware CPU/XPU profiles, optimizer benchmarking, activation checkpointing, spread validation, resumable early stopping and a separate synthetic educational instruction experiment. Nano v1 artifacts and existing checkpoint identities are preserved.

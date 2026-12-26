@@ -1,7 +1,7 @@
 """Phase 7.1: acquire pinned, reviewed corpus sources without executing them."""
 import argparse
 from collections import Counter, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 from html.parser import HTMLParser
 from http.client import HTTPException
@@ -25,7 +25,7 @@ MAX_ENTRIES = 20_000
 MAX_MEMBER = 1 * MIB
 MAX_DOCUMENT = 16_384
 MAX_LICENSE = 64 * 1024
-MAX_CATEGORY = 8 * MIB
+MAX_CATEGORY = 32 * MIB
 CHAPTER = re.compile(r"src/epub/text/chapter-([0-9]+)\.xhtml")
 CODE_DIRS = frozenset(("sorts", "searches", "data_structures", "maths", "strings",
                        "dynamic_programming", "graphs"))
@@ -41,6 +41,7 @@ class Source:
     license: str
     attribution: str
     license_sha256: str
+    topics: tuple = ()
 
     @property
     def url(self):
@@ -73,6 +74,83 @@ SOURCES = (
 )
 
 
+# Phase 8.3: pinned additional public-domain editions. All 29 LICENSE.md blobs
+# were verified identical to STANDARD_LICENSE and chapter paths checked.
+NANO_V2_BOOKS = (
+    ("h-g-wells-the-time-machine", "standardebooks/h-g-wells_the-time-machine",
+     "fbd98543d4195ffdd8dbb90facb4309223bcb147", "H. G. Wells"),
+    ("h-g-wells-the-invisible-man", "standardebooks/h-g-wells_the-invisible-man",
+     "58775131dd1a3a1f55f871d9f4a01c18b5f0b482", "H. G. Wells"),
+    ("kenneth-grahame-the-wind-in-the-willows", "standardebooks/kenneth-grahame_the-wind-in-the-willows",
+     "719d61fdd8bc496b1ffb886f1fb759555e5e8375", "Kenneth Grahame"),
+    ("stephen-leacock-sunshine-sketches-of-a-little-town", "standardebooks/stephen-leacock_sunshine-sketches-of-a-little-town",
+     "448d70729dc973225f2b835237507a42bc0d0e7a", "Stephen Leacock"),
+    ("frances-hodgson-burnett-a-little-princess", "standardebooks/frances-hodgson-burnett_a-little-princess",
+     "abc4991b27ab7410904e528705ebf39bd73a1e54", "Frances Hodgson Burnett"),
+    ("robert-louis-stevenson-treasure-island", "standardebooks/robert-louis-stevenson_treasure-island",
+     "5fcd77dc7a3814c11d258ad2364b9303c387b687", "Robert Louis Stevenson"),
+    ("george-eliot-silas-marner", "standardebooks/george-eliot_silas-marner",
+     "15982d3197e8a06ab7f938be59529ec424e5742f", "George Eliot"),
+    ("booker-t-washington-up-from-slavery", "standardebooks/booker-t-washington_up-from-slavery",
+     "8c2a43f371e9ebff52aaed0bfc6b7fbbbb84950c", "Booker T. Washington"),
+    ("mark-twain-the-adventures-of-tom-sawyer", "standardebooks/mark-twain_the-adventures-of-tom-sawyer",
+     "ec755afdc6639a0141da9418a1b9574b73487752", "Mark Twain"),
+    ("anthony-trollope-the-warden", "standardebooks/anthony-trollope_the-warden",
+     "c0b132dc125b62c31f71fcda0af1f3476850e04e", "Anthony Trollope"),
+    ("jane-austen-northanger-abbey", "standardebooks/jane-austen_northanger-abbey",
+     "04dd8991635862573deae71bd05f6e8c0a06a720", "Jane Austen"),
+    ("frances-hodgson-burnett-the-secret-garden", "standardebooks/frances-hodgson-burnett_the-secret-garden",
+     "092c49544e2120ebbd6f5f3a270bacb919285015", "Frances Hodgson Burnett"),
+    ("jane-austen-persuasion", "standardebooks/jane-austen_persuasion",
+     "bfb6a80fb30d5f5925fcaffc451bb80ac18a9e07", "Jane Austen"),
+    ("l-m-montgomery-anne-of-avonlea", "standardebooks/l-m-montgomery_anne-of-avonlea",
+     "a33e1bf862eb5092a072dad08da1cd90dcdca293", "L. M. Montgomery"),
+    ("l-m-montgomery-anne-of-green-gables", "standardebooks/l-m-montgomery_anne-of-green-gables",
+     "ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc", "L. M. Montgomery"),
+    ("jane-austen-sense-and-sensibility", "standardebooks/jane-austen_sense-and-sensibility",
+     "e6aa99ad084e9c04464657f289be38852d9641b9", "Jane Austen"),
+    ("thomas-hardy-far-from-the-madding-crowd", "standardebooks/thomas-hardy_far-from-the-madding-crowd",
+     "0709d2384a1cd650c8d6b014b68b0bceef75f69a", "Thomas Hardy"),
+    ("jane-austen-mansfield-park", "standardebooks/jane-austen_mansfield-park",
+     "e868a48f290f017e071b9c26c3ea62a7dc618e23", "Jane Austen"),
+    ("jane-austen-emma", "standardebooks/jane-austen_emma",
+     "68be953da29805a3f0474027f65727c917064c03", "Jane Austen"),
+    ("charles-dickens-oliver-twist", "standardebooks/charles-dickens_oliver-twist",
+     "67f11fe3c47929935889ceccd635438abf6cb9b7", "Charles Dickens"),
+    ("charles-dickens-great-expectations", "standardebooks/charles-dickens_great-expectations",
+     "deff5fe62fd63779be728da541874268a0ba6458", "Charles Dickens"),
+    ("charlotte-bronte-jane-eyre", "standardebooks/charlotte-bronte_jane-eyre",
+     "6a2cb554ef80e6fd0882dcecab4fc06ce2298526", "Charlotte Brontë"),
+    ("louisa-may-alcott-little-women", "standardebooks/louisa-may-alcott_little-women",
+     "279cdbb9a6885afd1b1321d8c1b687d6448199cf", "Louisa May Alcott"),
+    ("elizabeth-gaskell-north-and-south", "standardebooks/elizabeth-gaskell_north-and-south",
+     "4d91d2441d622d658277657e9f7ddde07597eace", "Elizabeth Gaskell"),
+    ("charles-darwin-the-voyage-of-the-beagle", "standardebooks/charles-darwin_the-voyage-of-the-beagle",
+     "c475474cf0a2820b0a1de19b7256e8221b0406fe", "Charles Darwin"),
+    ("anthony-trollope-barchester-towers", "standardebooks/anthony-trollope_barchester-towers",
+     "f1fae00bebaf6cb7bb7ec3fd2b95c0409a8f1216", "Anthony Trollope"),
+    ("george-eliot-middlemarch", "standardebooks/george-eliot_middlemarch",
+     "2e392f168d49b54abfca7c2731a52847c5e96863", "George Eliot"),
+    ("charles-dickens-david-copperfield", "standardebooks/charles-dickens_david-copperfield",
+     "b0ee4276f9d8e9b736c2cc9d12d41c1abcd0796c", "Charles Dickens"),
+    ("charles-dickens-bleak-house", "standardebooks/charles-dickens_bleak-house",
+     "0c7fa087cd6e0641231680f0ac310042b4090693", "Charles Dickens"),
+)
+NANO_V2_CODE_DIRS = tuple(sorted(CODE_DIRS | {
+    "backtracking", "bit_manipulation", "boolean_algebra", "conversions",
+    "divide_and_conquer", "greedy_methods", "linear_algebra", "matrix",
+    "geometry", "knapsack", "scheduling", "cellular_automata",
+    "data_compression", "machine_learning", "neural_network",
+}))
+NANO_V2_SOURCES = SOURCES[:2] + tuple(
+    Source(id, repo, revision, "english", "CC0-1.0",
+           f"{author}; public-domain original; Standard Ebooks contributors (CC0 edition work).",
+           STANDARD_LICENSE)
+    for id, repo, revision, author in NANO_V2_BOOKS
+) + (replace(SOURCES[-1], topics=NANO_V2_CODE_DIRS),)
+COLLECTIONS = {"starter": SOURCES, "nano-v2": NANO_V2_SOURCES}
+
+
 class RejectRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise HTTPError(req.full_url, code, "Unexpected archive redirect", headers, fp)
@@ -80,7 +158,7 @@ class RejectRedirect(HTTPRedirectHandler):
 
 def download(source, destination, max_bytes=MAX_ARCHIVE):
     """Stream a fixed HTTPS registry URL to disk; reject redirects and excess bytes."""
-    if source not in SOURCES:
+    if source not in SOURCES + NANO_V2_SOURCES:
         raise ValueError("Only built-in reviewed source revisions may be downloaded")
     request = Request(source.url, headers={"User-Agent": "OutrixLM/0.7.1", "Accept-Encoding": "identity"})
     opener = build_opener(RejectRedirect)
@@ -207,7 +285,7 @@ def selected(path, source):
     if source.category == "english":
         return CHAPTER.fullmatch(path) is not None
     parts = PurePosixPath(path).parts
-    return (len(parts) >= 2 and parts[0] in CODE_DIRS and path.endswith(".py")
+    return (len(parts) >= 2 and parts[0] in (source.topics or CODE_DIRS) and path.endswith(".py")
             and not any(part.startswith(".") for part in parts)
             and not parts[-1].startswith(("test_", "__")))
 
@@ -254,7 +332,7 @@ def source_docs(archive, members, source, counters):
 def acquire(output, max_bytes_per_category=1_000_000, *, fetch=download, sources=SOURCES):
     """Publish raw JSONL, exact-source fingerprints and license notices atomically."""
     if type(max_bytes_per_category) is not int or not 50_000 <= max_bytes_per_category <= MAX_CATEGORY:
-        raise ValueError("Category byte budget must be between 50,000 and 8 MiB")
+        raise ValueError("Category byte budget must be between 50,000 and 32 MiB")
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError("Choose a new acquisition output directory")
@@ -341,19 +419,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="Show fixed reviewed source registry without downloading")
     parser.add_argument("--output")
-    parser.add_argument("--max-bytes-per-category", type=int, default=1_000_000)
+    parser.add_argument("--collection", choices=tuple(COLLECTIONS), default="starter")
+    parser.add_argument("--max-bytes-per-category", type=int, help="Default: 1 MB for starter, 32 MiB for nano-v2")
     parser.add_argument("--accept-reviewed-sources", action="store_true",
                         help="Acknowledge the pinned license review and remaining source/content review responsibility")
     args = parser.parse_args()
+    sources = COLLECTIONS[args.collection]
     if args.list:
         print(json.dumps([{"id": s.id, "category": s.category, "license": s.license,
                            "origin": s.origin, "license_evidence": s.evidence,
-                           "license_sha256": s.license_sha256} for s in SOURCES], indent=2))
+                           "license_sha256": s.license_sha256} for s in sources], indent=2))
         return
     if not args.output or not args.accept_reviewed_sources:
         parser.error("--output and --accept-reviewed-sources are required; review --list and docs/phase7.1.md first")
     try:
-        print(json.dumps(acquire(args.output, args.max_bytes_per_category), indent=2))
+        budget = args.max_bytes_per_category if args.max_bytes_per_category is not None else (1_000_000 if args.collection == "starter" else MAX_CATEGORY)
+        print(json.dumps(acquire(args.output, budget, sources=sources), indent=2))
     except (OSError, ValueError, RuntimeError, HTTPException, zipfile.BadZipFile, KeyError) as exc:
         parser.exit(1, f"Acquisition failed: {exc}\n")
 

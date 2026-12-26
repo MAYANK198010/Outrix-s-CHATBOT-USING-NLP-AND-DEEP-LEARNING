@@ -107,9 +107,12 @@ def plan(dataset, tokenizer_path, cache, model_config, profile):
             "estimated_checkpoint_tensor_bytes": params * 12,
             "token_cache_bytes": 2 * sum(v["tokens"] for v in metadata["splits"].values()),
             "minimum_available_ram_mb": profile.min_available_mb,
+            "activation_checkpointing": profile.activation_checkpointing,
+            "validation_sampling": "evenly-spread" if profile.validation_spread else "bounded-prefix",
+            "early_stop_patience": profile.early_stop_patience,
             "notes": "Sampled with replacement; nominal targets exclude final-block padding. "
                      "Memory estimates omit activations, allocator, runtime, driver and OS; "
-                     "validation evaluates the configured bounded prefix."}
+                     "validation evaluates a configured bounded subset."}
 
 
 def main():

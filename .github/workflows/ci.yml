@@ -48,3 +48,8 @@ jobs:
       - run: python -m outrixlm.sft compare --base-checkpoint checkpoints/ci-corpus/best.pt --checkpoint checkpoints/ci-sft/best.pt --dataset data/processed/ci-instructions --tokenizer tokenizer/artifacts/ci-corpus.json --threads 2
       - run: python -m outrixlm.inference evaluate --checkpoint checkpoints/ci-sft/best.pt --tokenizer tokenizer/artifacts/ci-corpus.json --dataset data/processed/ci-instructions --device cpu --threads 2
       - run: python -m outrixlm.inference respond --checkpoint checkpoints/ci-sft/best.pt --tokenizer tokenizer/artifacts/ci-corpus.json --device cpu --threads 2 --prompt "Hello!" --max-new-tokens 8
+      - run: python -m outrixlm.acquire --collection nano-v2 --list
+      - run: python -m outrixlm.instruction_scale --output data/raw/ci-practice --train-count 24 --validation-count 12 --test-count 12 --starter-manifest data/instruction_examples/sources.json --accept-synthetic
+      - run: python -m outrixlm.sft prepare --manifest data/raw/ci-practice/sources.json --output data/processed/ci-practice
+      - run: python -m outrixlm.tokenizer train --dataset data/processed/ci-corpus --output tokenizer/artifacts/ci-balanced.json --vocab-size 1024 --max-bytes 100000 --balanced
+      - run: python -m outrixlm.scale --config configs/nano-v2.yaml --profile configs/training/nano-v2-cpu.yaml --tokenizer tokenizer/artifacts/ci-balanced.json --device cpu --steps 1 --warmup 1

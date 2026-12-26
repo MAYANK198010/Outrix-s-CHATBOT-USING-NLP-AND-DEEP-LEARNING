@@ -111,6 +111,14 @@ def perplexity(loss):
         return None
 
 
+def validation_indices(blocks, limit, spread=False):
+    """Deterministic bounded validation selection without materializing all blocks."""
+    count = min(blocks, limit)
+    if not spread or count <= 1:
+        return range(count)
+    return ((i * (blocks - 1)) // (count - 1) for i in range(count))
+
+
 def validate(model, data, config, device):
     """Token-weighted held-out loss; no dropout, RNG sampling or test data."""
     was_training = model.training
@@ -119,9 +127,10 @@ def validate(model, data, config, device):
     tokens = 0
     try:
         with torch.no_grad():
-            for start in range(0, min(len(data), config.eval_batches * config.batch_size),
-                               config.batch_size):
-                indices = list(range(start, min(start + config.batch_size, len(data))))
+            from itertools import islice
+            selected = iter(validation_indices(len(data), config.eval_batches * config.batch_size,
+                                               config.validation_spread))
+            while indices := list(islice(selected, config.batch_size)):
                 x, y = data.batch(indices, device)
                 count = sum(data.valid_count(i) for i in indices)
                 with autocast(device, config.precision):
@@ -234,7 +243,7 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
                 temp = Path(token_cache)
             data = stack.enter_context(block_type(temp / "train.u16", config.sequence_length))
             val = stack.enter_context(block_type(temp / "validation.u16", config.sequence_length))
-            identity = {"model": asdict(model_config), "training": asdict(config),
+            identity = {"model": asdict(model_config), "training": config.identity(),
                         "data": splits, "tokenizer_sha256": tokenizer_hash,
                         "torch": str(torch.__version__), "device": str(device),
                         "device_name": (getattr(torch, device.type).get_device_name(device)
@@ -252,17 +261,28 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
             else:
                 # Verified base weights only. A fresh optimizer and schedule start at step zero.
                 model = sft_base.model.requires_grad_(True).to(device)
+            model.activation_checkpointing = config.activation_checkpointing
             optimizer = torch.optim.AdamW(model.parameters(), lr=config.learning_rate,
                                          weight_decay=config.weight_decay, foreach=False, fused=False)
             scaler = torch.amp.GradScaler(device.type, enabled=config.precision == "fp16")
             completed = tokens_seen = 0
             best = None
+            early_best = None
+            bad_evals = 0
             if resume:
                 state = load_checkpoint(run_dir / "latest.pt", identity)
                 model.load_state_dict(state["model"])
                 optimizer.load_state_dict(state["optimizer"])
                 scaler.load_state_dict(state["scaler"])
                 completed, tokens_seen, best = state["step"], state["tokens_seen"], state["best"]
+                if config.early_stop_patience:
+                    early = state.get("early_stop")
+                    if not isinstance(early, dict):
+                        raise ValueError("Missing early stopping checkpoint state")
+                    early_best, bad_evals = early["reference_loss"], early["bad_evals"]
+                    if (type(bad_evals) is not int or bad_evals < 0 or
+                            (early_best is not None and not math.isfinite(early_best))):
+                        raise ValueError("Invalid early stopping checkpoint state")
                 restore_rng(state["rng"], device, sampler)
                 del state
                 if completed > target:
@@ -271,11 +291,13 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
                 run_dir.mkdir()
 
             def save(path):
-                atomic_save({"version": CHECKPOINT_VERSION, "identity": identity,
-                             "step": completed, "tokens_seen": tokens_seen, "best": best,
-                             "model": model.state_dict(), "optimizer": optimizer.state_dict(),
-                             "scaler": scaler.state_dict(), "rng": rng_state(device, sampler)},
-                            run_dir / path)
+                payload = {"version": CHECKPOINT_VERSION, "identity": identity,
+                           "step": completed, "tokens_seen": tokens_seen, "best": best,
+                           "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                           "scaler": scaler.state_dict(), "rng": rng_state(device, sampler)}
+                if config.early_stop_patience:
+                    payload["early_stop"] = {"reference_loss": early_best, "bad_evals": bad_evals}
+                atomic_save(payload, run_dir / path)
 
             emit(run_dir, {"event": "resume" if resume else "start", "step": completed,
                            "device": str(device), "requested_device": requested,
@@ -287,7 +309,10 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
             start_step = completed
             start_tokens = tokens_seen
             last_val = None
+            early_stopped = bool(config.early_stop_patience and bad_evals >= config.early_stop_patience)
             for step in range(completed + 1, target + 1):
+                if early_stopped:
+                    break
                 if low_memory(memory_status(device), config):
                     save("latest.pt")
                     emit(run_dir, {"event": "paused_low_memory", "step": completed,
@@ -302,8 +327,16 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
                     last_val = validate(model, val, config, device)
                     stats.update(last_val)
                     improved = best is None or last_val["validation_loss"] < best
+                    current_loss = last_val["validation_loss"]
                     if improved:
-                        best = last_val["validation_loss"]
+                        best = current_loss
+                    if config.early_stop_patience:
+                        if early_best is None or current_loss < early_best - config.early_stop_min_delta:
+                            early_best, bad_evals = current_loss, 0
+                        else:
+                            bad_evals += 1
+                        early_stopped = bad_evals >= config.early_stop_patience
+                        stats["early_stop_bad_evals"] = bad_evals
                 else:
                     improved = False
                 if evaluated or step % config.checkpoint_every == 0 or step == target:
@@ -316,7 +349,10 @@ def train(model_config, config, dataset, tokenizer_path, run_dir, requested="cpu
                                    **stats, "tokens_per_second": (tokens_seen - start_tokens) / elapsed,
                                    "eta_seconds": (config.max_steps - step) * elapsed / (step - start_step),
                                    "memory": memory_status(device)})
-            status = "completed" if completed == config.max_steps else "paused"
+                if early_stopped:
+                    break
+            status = ("early_stopped" if early_stopped else
+                      "completed" if completed == config.max_steps else "paused")
             result = {"event": "finish", "status": status, "step": completed,
                       "tokens_seen": tokens_seen, "best_validation_loss": best}
             emit(run_dir, result)

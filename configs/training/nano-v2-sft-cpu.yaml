@@ -1,0 +1,19 @@
+# Use only after training a new Nano v2 base and preparing instruction data.
+batch_size: 1
+sequence_length: 128
+gradient_accumulation: 4
+max_steps: 2000
+warmup_steps: 100
+learning_rate: 0.0001
+eval_every: 50
+eval_batches: 128
+checkpoint_every: 50
+log_every: 25
+threads: 4
+seed: 42
+precision: fp32
+deterministic: true
+min_available_mb: 1024
+validation_spread: true
+early_stop_patience: 6
+early_stop_min_delta: 0.001

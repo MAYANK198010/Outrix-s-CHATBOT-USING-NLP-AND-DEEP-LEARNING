@@ -1,5 +1,5 @@
 """Validated training profiles, independent from hardware benchmark profiles."""
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 import math
 
@@ -26,6 +26,10 @@ class TrainingConfig:
     precision: str = "fp32"
     deterministic: bool = True
     min_available_mb: int = 512
+    activation_checkpointing: bool = False
+    validation_spread: bool = False
+    early_stop_patience: int = 0
+    early_stop_min_delta: float = 0.0
 
     def __post_init__(self):
         for name in ("batch_size", "sequence_length", "gradient_accumulation",
@@ -34,13 +38,13 @@ class TrainingConfig:
             value = getattr(self, name)
             if type(value) is not int or value < 1:
                 raise ValueError(f"{name} must be a positive integer")
-        for name in ("warmup_steps", "seed", "min_available_mb"):
+        for name in ("warmup_steps", "seed", "min_available_mb", "early_stop_patience"):
             value = getattr(self, name)
             if type(value) is not int or value < 0:
                 raise ValueError(f"{name} must be a nonnegative integer")
         if self.warmup_steps >= self.max_steps or self.seed >= 2**32:
             raise ValueError("warmup_steps must be below max_steps; seed must be below 2**32")
-        for name in ("learning_rate", "min_lr_ratio", "weight_decay", "grad_clip"):
+        for name in ("learning_rate", "min_lr_ratio", "weight_decay", "grad_clip", "early_stop_min_delta"):
             value = getattr(self, name)
             if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
                 raise ValueError(f"Invalid {name}")
@@ -48,6 +52,19 @@ class TrainingConfig:
             raise ValueError("Invalid learning rate, clipping or minimum LR ratio")
         if self.precision not in ("fp32", "bf16", "fp16") or type(self.deterministic) is not bool:
             raise ValueError("Invalid precision or deterministic setting")
+        if type(self.activation_checkpointing) is not bool or type(self.validation_spread) is not bool:
+            raise ValueError("Activation checkpointing and validation spread must be booleans")
+        if self.early_stop_patience == 0 and self.early_stop_min_delta != 0:
+            raise ValueError("Early stopping minimum delta requires positive patience")
+
+    def identity(self):
+        """Omit disabled new options so Phase 5–8 checkpoints remain resumable."""
+        values = asdict(self)
+        for name, default in (("activation_checkpointing", False), ("validation_spread", False),
+                              ("early_stop_patience", 0), ("early_stop_min_delta", 0.0)):
+            if values[name] == default:
+                del values[name]
+        return values
 
     @classmethod
     def load(cls, path):

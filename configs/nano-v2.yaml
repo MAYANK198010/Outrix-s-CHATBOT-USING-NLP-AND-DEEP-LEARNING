@@ -1,0 +1,7 @@
+# Actual vocab is bound to the new tokenizer at training time.
+vocab_size: 8192
+context_length: 256
+n_layers: 6
+n_heads: 8
+d_model: 256
+dropout: 0.1

@@ -3,6 +3,7 @@ import math
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 
 class CausalAttention(nn.Module):
     def __init__(self, config):
@@ -38,6 +39,7 @@ class OutrixLM(nn.Module):
     def __init__(self, config):
         super().__init__()
         self.config = config
+        self.activation_checkpointing = False
         d = config.d_model
         self.tokens = nn.Embedding(config.vocab_size, d)
         self.positions = nn.Embedding(config.context_length, d)
@@ -63,7 +65,10 @@ class OutrixLM(nn.Module):
             raise ValueError("Expected nonempty long tensor [batch, time] within context length")
         x = self.dropout(self.tokens(ids) + self.positions(torch.arange(ids.shape[1], device=ids.device)))
         for block in self.blocks:
-            x = block(x)
+            if self.activation_checkpointing and self.training and torch.is_grad_enabled():
+                x = checkpoint(block, x, use_reentrant=False, preserve_rng_state=True)
+            else:
+                x = block(x)
         logits = self.head(self.norm(x))
         loss = None
         if targets is not None:

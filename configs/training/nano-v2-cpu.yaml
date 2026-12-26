@@ -1,0 +1,19 @@
+# 10.24M nominal sampled targets; a fresh run, not Nano v1 resume.
+batch_size: 1
+sequence_length: 128
+gradient_accumulation: 4
+max_steps: 20000
+warmup_steps: 500
+learning_rate: 0.0003
+eval_every: 250
+eval_batches: 64
+checkpoint_every: 250
+log_every: 50
+threads: 4
+seed: 42
+precision: fp32
+deterministic: true
+min_available_mb: 1024
+validation_spread: true
+early_stop_patience: 12
+early_stop_min_delta: 0.001

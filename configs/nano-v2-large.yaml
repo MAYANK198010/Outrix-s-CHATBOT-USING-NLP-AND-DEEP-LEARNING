@@ -1,0 +1,7 @@
+# Optional larger candidate; benchmark before use.
+vocab_size: 8192
+context_length: 512
+n_layers: 8
+n_heads: 8
+d_model: 256
+dropout: 0.1

@@ -191,7 +191,7 @@ def indexed_merges(words, vocab_size, min_frequency):
     return merges, sum(len(seq) * count for seq, count in zip(sequences, weights))
 
 
-def training_texts(directory):
+def training_texts(directory, category=None):
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     path = directory / "train.jsonl"
@@ -205,7 +205,31 @@ def training_texts(directory):
             row = json.loads(line)
             if not isinstance(row.get("text"), str):
                 raise ValueError("Invalid training record")
-            yield row["text"]
+            if category is None or row.get("category") == category:
+                yield row["text"]
+
+
+def balanced_training_texts(directory):
+    """Interleave English/programming documents with bounded memory, train only."""
+    streams = [training_texts(directory, category) for category in ("english", "programming")]
+    try:
+        first = [next(stream, None) for stream in streams]
+        if any(text is None for text in first):
+            raise ValueError("Balanced tokenizer fitting requires both corpus categories in train")
+        yield from first
+        active = streams[:]
+        while active:
+            remaining = []
+            for stream in active:
+                text = next(stream, None)
+                if text is not None:
+                    yield text
+                    remaining.append(stream)
+            active = remaining
+    finally:
+        for stream in streams:
+            stream.close()
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -216,6 +240,7 @@ def main():
     fit.add_argument("--vocab-size", type=int, default=4096)
     fit.add_argument("--min-frequency", type=int, default=2)
     fit.add_argument("--max-bytes", type=int, default=1_000_000)
+    fit.add_argument("--balanced", action="store_true", help="Interleave English and programming training documents")
     enc = sub.add_parser("encode")
     enc.add_argument("--tokenizer", required=True)
     enc.add_argument("--text", required=True)
@@ -228,7 +253,13 @@ def main():
     if args.command == "train":
         dataset = Path(args.dataset)
         manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
-        obj, stats = train(training_texts(dataset), args.vocab_size, args.min_frequency, args.max_bytes)
+        texts = balanced_training_texts(dataset) if args.balanced else training_texts(dataset)
+        try:
+            obj, stats = train(texts, args.vocab_size, args.min_frequency, args.max_bytes)
+        finally:
+            texts.close()
+        if args.balanced:
+            stats["sampling"] = "category-round-robin-v1"
         with (dataset / "train.jsonl").open("rb") as stream:
             verified = hashlib.file_digest(stream, "sha256").hexdigest()
         if verified != manifest["sha256"]["train"]:
