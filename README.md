@@ -69,3 +69,7 @@ Load a Phase 5 checkpoint using `python -m outrixlm.inference generate --checkpo
 ## Phase 7: corpus expansion and pretraining
 
 Use the [Phase 7 guide](docs/phase7.md) for reviewed source manifests, streaming quality reports, indexed BPE training, persistent verified token caches, laptop model/training profiles and non-destructive PowerShell commands. The original 80-document CC0 starter is a pipeline test, not a large external corpus.
+
+## Phase 7.1: automated corpus acquisition
+
+Use [Phase 7.1](docs/phase7.1.md) for pinned, reviewed English and Python sources, license notice and manifest generation, file-grouped deduplication/splitting, and the Intel Arc low-memory profile. Run `python -m outrixlm.acquire --list` to inspect the registry; existing environments and artifacts are unchanged.

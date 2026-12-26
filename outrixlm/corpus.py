@@ -50,8 +50,37 @@ def read_sources(manifest):
             raise ValueError("Source must be an existing .txt or .jsonl file")
         if file_hash(path) != item["sha256"].lower():
             raise ValueError(f"Source hash mismatch: {item['id']}")
+        if item.get("split_by", "content") not in ("content", "file"):
+            raise ValueError("Unknown split policy")
+        if "license_notice" in item or "license_notice_sha256" in item:
+            notice_files(manifest.parent, item)
         seen.add(item["id"])
         yield item, path
+
+
+def notice_files(root, item):
+    """Validate a bounded, source-specific license notice (never arbitrary paths)."""
+    source_id = item["id"]
+    expected = f"licenses/{source_id}.txt"
+    digest_hex = item.get("license_notice_sha256")
+    if (not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", source_id)
+            or item.get("license_notice") != expected
+            or not isinstance(digest_hex, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", digest_hex)):
+        raise ValueError("Invalid source license notice metadata")
+    path = root / expected
+    if not path.is_file() or path.stat().st_size > 65536 or file_hash(path) != digest_hex:
+        raise ValueError(f"License notice missing or hash mismatch: {source_id}")
+    return path
+
+
+def file_group(row, source_id):
+    path = row.get("source_path")
+    if (not isinstance(path, str) or not path or len(path) > 1024
+            or "\\" in path or path.startswith("/")
+            or any(p in ("", ".", "..") or ":" in p for p in path.split("/"))):
+        raise ValueError("File-grouped sources require safe source_path metadata")
+    return path, digest(source_id + ":" + path)
 
 
 def normalize(text, category):
@@ -101,6 +130,15 @@ def prepare(manifest, output, seed="outrix-corpus-v1", min_chars=40, max_chars=6
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".corpus-") as tmp:
         stage = Path(tmp) / "result"
         stage.mkdir()
+        for item, _ in sources:
+            if "license_notice" in item:
+                notice = notice_files(manifest.parent, item)
+                destination = stage / item["license_notice"]
+                destination.parent.mkdir(exist_ok=True)
+                raw = notice.read_bytes()
+                if hashlib.sha256(raw).hexdigest() != item["license_notice_sha256"]:
+                    raise ValueError("License notice changed during preparation")
+                destination.write_bytes(raw)
         with closing(sqlite3.connect(Path(tmp) / "seen.sqlite")) as db, ExitStack() as stack:
             db.execute("PRAGMA cache_size = -8192")  # SQLite page cache ~8 MiB
             db.execute("CREATE TABLE seen (exact TEXT PRIMARY KEY, prose TEXT UNIQUE)")
@@ -135,9 +173,13 @@ def prepare(manifest, output, seed="outrix-corpus-v1", min_chars=40, max_chars=6
                                       (key, prose)).rowcount == 0:
                             reason = "duplicate"
                     if reason is None:
-                        split = split_for(prose or key, seed)
+                        group_path, group = (file_group(row, source_id)
+                                             if item.get("split_by") == "file" else (None, None))
+                        split = split_for(group or prose or key, seed)
                         record = {"id": key, "text": text, "source_id": source_id,
                                   "license": item["license"], "category": category, "language": "en"}
+                        if group_path is not None:
+                            record.update(source_path=group_path, group_id=group)
                         files[split].write(json.dumps(record, ensure_ascii=False) + "\n")
                         split_counts[split] += 1
                         source_splits[source_id][split] += 1
@@ -162,12 +204,14 @@ def prepare(manifest, output, seed="outrix-corpus-v1", min_chars=40, max_chars=6
             "utf8_bytes": {s: byte_counts[s] for s in SPLITS},
             "sha256": {s: file_hash(stage / f"{s}.jsonl") for s in SPLITS},
             "sources": [{k: item[k] for k in ("id", "license", "origin", "attribution",
-                         "license_evidence", "category", "language", "sha256", "reviewed")}
+                         "license_evidence", "category", "language", "sha256", "reviewed",
+                         "split_by", "license_notice", "license_notice_sha256") if k in item}
                         for item, _ in sources],
             "quality": {
                 "source_manifest_sha256": manifest_hash,
                 "min_chars": min_chars, "max_chars": max_chars,
                 "deduplication": "exact NFC text; English casefold + whitespace",
+                "split_policy": "source file group when declared; otherwise content hash",
                 "acceptance_rate": counts["accepted"] / counts["read"],
                 "by_source": {k: dict(v) for k, v in by_source.items()},
                 "by_category": {k: dict(v) for k, v in by_category.items()},

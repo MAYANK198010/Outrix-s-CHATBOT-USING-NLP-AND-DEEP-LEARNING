@@ -181,3 +181,7 @@ equivalent. Examine results on the same held-out corpus, with the same
 tokenizer and evaluation settings. A pretrained next-token model is not
 yet an instruction-following or reliable factual chatbot. Larger reviewed
 corpora, downstream instruction tuning and safety evaluation are still needed.
+
+## Phase 7.1 update
+
+The manual source template is still available for your own reviewed material. For the built-in pinned dataset downloader, automatic manifest creation and low-memory XPU profile, follow [Phase 7.1](phase7.1.md).

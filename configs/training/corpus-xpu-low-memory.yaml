@@ -1,0 +1,15 @@
+# Shared-memory Intel Arc: smaller microbatch context and fewer CPU threads.
+# New run only; changing profile invalidates an existing checkpoint identity.
+batch_size: 1
+sequence_length: 64
+gradient_accumulation: 4
+max_steps: 1000
+warmup_steps: 50
+eval_every: 50
+eval_batches: 32
+checkpoint_every: 25
+log_every: 10
+threads: 4
+precision: fp32
+deterministic: false
+min_available_mb: 1024
