@@ -10,6 +10,8 @@ from collections import Counter
 from contextlib import closing, ExitStack
 from pathlib import Path
 
+from outrixlm.storage import publish_directory
+
 LICENSES = {"CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "Unlicense"}
 MAX_BYTES = 2_000_000
 PRIVACY = [
@@ -132,7 +134,7 @@ def prepare(manifest, output, seed="outrix-v1"):
                   "characters": {s: characters[s] for s in hashes}, "sha256": hashes,
                   "sources": [{k: source[k] for k in ("id", "license", "origin", "attribution")} for source in sources]}
         (stage / "manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        stage.rename(output)
+        publish_directory(stage, output)
     return report
 
 def main():

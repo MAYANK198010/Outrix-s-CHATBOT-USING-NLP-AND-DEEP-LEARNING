@@ -16,6 +16,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 import zipfile
 
 from outrixlm.corpus import file_hash, normalize, quality, read_sources
+from outrixlm.storage import publish_directory
 
 MIB = 1024 * 1024
 MAX_ARCHIVE = 32 * MIB
@@ -332,7 +333,7 @@ def acquire(output, max_bytes_per_category=1_000_000, *, fetch=download, sources
         (stage / "acquisition.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         if output.exists():
             raise FileExistsError("Choose a new acquisition output directory")
-        stage.rename(output)
+        publish_directory(stage, output)
     return report
 
 

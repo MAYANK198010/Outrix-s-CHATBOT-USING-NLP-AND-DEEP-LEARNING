@@ -11,6 +11,7 @@ import tempfile
 import unicodedata
 
 from outrixlm.dataset import LICENSES, MAX_BYTES, PRIVACY, digest, records, split_for
+from outrixlm.storage import publish_directory
 
 SPLITS = ("train", "validation", "test")
 CATEGORIES = ("english", "programming")
@@ -223,7 +224,7 @@ def prepare(manifest, output, seed="outrix-corpus-v1", min_chars=40, max_chars=6
         (stage / "quality.json").write_text(json.dumps(report["quality"], indent=2) + "\n", encoding="utf-8")
         if output.exists():
             raise FileExistsError("Choose a new output directory")
-        stage.rename(output)
+        publish_directory(stage, output)
     return report
 
 

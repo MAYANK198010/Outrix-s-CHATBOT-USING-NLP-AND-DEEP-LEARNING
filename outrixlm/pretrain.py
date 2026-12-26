@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 
 from outrixlm.config import ModelConfig
+from outrixlm.storage import publish_directory
 from outrixlm.tokenizer import ByteBPE
 from outrixlm.training_config import TrainingConfig
 from outrixlm.training_data import sha256, tokenize_split
@@ -55,7 +56,7 @@ def build_cache(dataset, tokenizer_path, output):
         (stage / "cache.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         if output.exists():
             raise FileExistsError("Choose a new token cache directory")
-        stage.rename(output)
+        publish_directory(stage, output)
     return metadata
 
 

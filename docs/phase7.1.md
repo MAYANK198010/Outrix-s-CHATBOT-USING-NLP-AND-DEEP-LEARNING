@@ -178,3 +178,28 @@ selection, backward compatibility and previous end-to-end training
 tests without depending on external download uptime. Live acquisition
 is a separate opt-in network operation. Test code uses only synthetic
 fixtures. The full low-memory XPU run must be verified on the target laptop.
+
+## Windows temporary directory locks
+
+If a Windows scanner, indexer or another process briefly holds an output
+directory open during the final rename, the ingestion/acquisition/token cache
+publishers now retry the recognized Windows access/sharing/lock errors
+(WinError 5, 32, 33) with bounded backoff (at most nine attempts, about
+4.55 seconds of waiting). A permanent permission error is still reported;
+existing output directories are never deliberately replaced. This is not
+a reason to disable antivirus, use administrator rights, or delete trained
+checkpoints.
+
+If tests still fail under the system temporary directory, try a fresh
+test-only temporary directory inside the ignored data/raw folder:
+
+```powershell
+$cpu = ".\.venv\Scripts\python.exe"
+$xpu = ".\.venv-xpu\Scripts\python.exe"
+$stamp = Get-Date -Format "yyyyMMdd-HHmmss-fff"
+& $cpu -m pytest -q --basetemp "data/raw/pytest-cpu-$stamp"
+& $xpu -m pytest -q --basetemp "data/raw/pytest-xpu-$stamp"
+```
+
+Use a fresh path for each pytest base temp: pytest may clear an existing
+base temp directory. Do not point it to a dataset, cache or checkpoint.
