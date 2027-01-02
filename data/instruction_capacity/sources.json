@@ -1,0 +1,12 @@
+[
+  {
+    "id": "outrix-capacity-cards-v1",
+    "path": "cards.jsonl",
+    "license": "CC0-1.0",
+    "origin": "Original AI-assisted educational questions for Phase 8.6",
+    "attribution": "OutrixLM contributors",
+    "license_evidence": "data/instruction_capacity/README.md; CC0-1.0 dedication",
+    "reviewed": true,
+    "sha256": "052a65c5df0de069ef90cf30d1d1d9d96045e65b4d117f806273b716a01fa8a7"
+  }
+]

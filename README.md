@@ -85,3 +85,7 @@ Follow the [Nano v2 guide](docs/phase8.3.md) for expanded pinned licensed source
 ## Phase 8.5: diversified instruction curriculum and answer benchmarks
 
 See [Phase 8.5](docs/phase8.5.md) for original CC0 concept/exercise packs, category-balanced preparation with hash/length/arithmetic checks, fresh Nano v2 fine-tuning profiles, and independent public development/final benchmarks that score generated answers separately from teacher-forced perplexity. The 352-card curriculum is a reviewable seed dataset, not the proposed 14,000-example target or a guarantee of general reasoning.
+
+## Phase 8.6: learning-capacity diagnostics
+
+Follow [Phase 8.6](docs/phase8.6.md) for assistant-target and tokenizer audits, controlled memorization and fixed-LR experiments, bounded CPU/XPU model-size benchmarks, 616 balanced educational instruction cards and a new public dev/final answer benchmark. Diagnose learning capacity before choosing a new training run; existing artifacts are retained.

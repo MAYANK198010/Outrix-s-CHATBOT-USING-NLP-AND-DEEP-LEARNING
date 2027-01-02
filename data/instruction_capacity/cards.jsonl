@@ -1,0 +1,264 @@
+{"category": "general", "split": "train", "group": "phase86-general-000", "user": "What happens to water in an open dish when it evaporates?", "assistant": "Some liquid molecules escape into the air as water vapor."}
+{"category": "general", "split": "train", "group": "phase86-general-001", "user": "Why does a metal spoon feel colder than a wooden spoon at the same temperature?", "assistant": "Metal transfers heat from your hand faster than wood."}
+{"category": "general", "split": "train", "group": "phase86-general-002", "user": "What is the function of roots in most plants?", "assistant": "Roots anchor the plant and absorb water and dissolved minerals."}
+{"category": "general", "split": "train", "group": "phase86-general-003", "user": "Why does a compass needle point approximately north?", "assistant": "It aligns with the horizontal component of Earth's magnetic field."}
+{"category": "general", "split": "train", "group": "phase86-general-004", "user": "What happens to air pressure as altitude increases?", "assistant": "Air pressure generally decreases as altitude increases."}
+{"category": "general", "split": "train", "group": "phase86-general-005", "user": "Explain how a lens can magnify an object.", "assistant": "A converging lens bends light to form a larger apparent image when used correctly."}
+{"category": "general", "split": "train", "group": "phase86-general-006", "user": "Why do water droplets form on a cold glass?", "assistant": "Water vapor cools and condenses on the surface."}
+{"category": "general", "split": "train", "group": "phase86-general-007", "user": "Why do some materials float on water?", "assistant": "They float when their average density is low enough for buoyancy to balance their weight."}
+{"category": "general", "split": "train", "group": "phase86-general-008", "user": "What is the main role of red blood cells?", "assistant": "They carry oxygen using hemoglobin."}
+{"category": "general", "split": "train", "group": "phase86-general-009", "user": "Describe the basic function of a solar cell.", "assistant": "It converts light energy into electrical energy."}
+{"category": "general", "split": "train", "group": "phase86-general-010", "user": "What is an insulator in heat transfer?", "assistant": "A material that slows the transfer of thermal energy."}
+{"category": "general", "split": "train", "group": "phase86-general-011", "user": "Why does a bicycle use gears?", "assistant": "Gears change the relationship between pedaling speed and wheel torque."}
+{"category": "general", "split": "train", "group": "phase86-general-012", "user": "What does the pH scale describe?", "assistant": "It describes how acidic or alkaline a solution is."}
+{"category": "general", "split": "train", "group": "phase86-general-013", "user": "Why does a polished mirror reflect a clear image?", "assistant": "Its smooth surface reflects light in a regular direction."}
+{"category": "general", "split": "train", "group": "phase86-general-014", "user": "What is the role of a fuse in an electrical circuit?", "assistant": "It melts and opens the circuit when current exceeds its rated limit."}
+{"category": "general", "split": "train", "group": "phase86-general-015", "user": "What is the difference between a solution and a suspension?", "assistant": "A solution is uniformly mixed at molecular scale; suspension particles may settle."}
+{"category": "general", "split": "validation", "group": "phase86-general-016", "user": "Why is the sky often blue during the day?", "assistant": "Air scatters shorter visible wavelengths more strongly than longer ones."}
+{"category": "general", "split": "validation", "group": "phase86-general-017", "user": "What is the main function of a seed coat?", "assistant": "It protects the developing embryo inside the seed."}
+{"category": "general", "split": "validation", "group": "phase86-general-018", "user": "What is a physical change in matter?", "assistant": "A change in form or state without forming a different substance."}
+{"category": "general", "split": "validation", "group": "phase86-general-019", "user": "Why is an echo heard after a sound is reflected?", "assistant": "Reflected sound takes extra time to travel back to the listener."}
+{"category": "general", "split": "test", "group": "phase86-general-020", "user": "What is the basic purpose of a circuit breaker?", "assistant": "It opens a circuit when excessive current is detected."}
+{"category": "general", "split": "test", "group": "phase86-general-021", "user": "What is a food web?", "assistant": "A network of feeding relationships within an ecosystem."}
+{"category": "general", "split": "test", "group": "phase86-general-022", "user": "What does a water filter usually remove?", "assistant": "It removes certain particles or contaminants depending on its design."}
+{"category": "general", "split": "test", "group": "phase86-general-023", "user": "Why does a lunar eclipse occur?", "assistant": "Earth passes between the Sun and Moon and casts its shadow on the Moon."}
+{"category": "python", "split": "train", "group": "phase86-python-000", "user": "What is bool([]) in Python? Reply only with the value.", "assistant": "False"}
+{"category": "python", "split": "train", "group": "phase86-python-001", "user": "How do you get the first element of a nonempty list named values?", "assistant": "values[0]"}
+{"category": "python", "split": "train", "group": "phase86-python-002", "user": "What does list.append(x) do?", "assistant": "It adds x as one element at the end of the list."}
+{"category": "python", "split": "train", "group": "phase86-python-003", "user": "How does tuple unpacking work in a, b = (7, 9)?", "assistant": "It assigns 7 to a and 9 to b."}
+{"category": "python", "split": "train", "group": "phase86-python-004", "user": "What does the with statement help manage?", "assistant": "It ensures a context manager performs setup and cleanup, such as closing a file."}
+{"category": "python", "split": "train", "group": "phase86-python-005", "user": "What does dict.get(key, default) return for a missing key?", "assistant": "It returns the specified default without raising KeyError."}
+{"category": "python", "split": "train", "group": "phase86-python-006", "user": "What does the break statement do in a loop?", "assistant": "It exits the nearest enclosing loop."}
+{"category": "python", "split": "train", "group": "phase86-python-007", "user": "What does continue do in a loop?", "assistant": "It skips the rest of the current iteration and moves to the next one."}
+{"category": "python", "split": "train", "group": "phase86-python-008", "user": "Why use enumerate on a list?", "assistant": "It yields each element along with its index."}
+{"category": "python", "split": "train", "group": "phase86-python-009", "user": "What is the output of list(range(2, 7, 2))?", "assistant": "[2, 4, 6]"}
+{"category": "python", "split": "train", "group": "phase86-python-010", "user": "What does a Python set store?", "assistant": "A collection of distinct hashable elements."}
+{"category": "python", "split": "train", "group": "phase86-python-011", "user": "Explain the purpose of a function parameter.", "assistant": "It names an input that can receive a value when a function is called."}
+{"category": "python", "split": "train", "group": "phase86-python-012", "user": "What is the result of 19 // 4 in Python?", "assistant": "4"}
+{"category": "python", "split": "train", "group": "phase86-python-013", "user": "How can you combine strings in a list using a comma separator?", "assistant": "Use \",\".join(strings)."}
+{"category": "python", "split": "train", "group": "phase86-python-014", "user": "What is the result of \"code\".upper()?", "assistant": "CODE"}
+{"category": "python", "split": "train", "group": "phase86-python-015", "user": "What does a try and except block allow?", "assistant": "It allows a program to handle matching exceptions."}
+{"category": "python", "split": "validation", "group": "phase86-python-016", "user": "What is the value of sum([4, 9, 2])?", "assistant": "15"}
+{"category": "python", "split": "validation", "group": "phase86-python-017", "user": "What does len({2, 2, 5}) return?", "assistant": "2"}
+{"category": "python", "split": "validation", "group": "phase86-python-018", "user": "What does a Python generator yield?", "assistant": "It produces values lazily as iteration requests them."}
+{"category": "python", "split": "validation", "group": "phase86-python-019", "user": "What does a function return if no return value is specified?", "assistant": "None"}
+{"category": "python", "split": "test", "group": "phase86-python-020", "user": "What is the result of [9, 8, 7][1:]?", "assistant": "[8, 7]"}
+{"category": "python", "split": "test", "group": "phase86-python-021", "user": "How can Python test whether a key exists in a dictionary?", "assistant": "Use key in dictionary."}
+{"category": "python", "split": "test", "group": "phase86-python-022", "user": "What is the purpose of a docstring?", "assistant": "It describes a module, class or function and can be accessed through documentation tools."}
+{"category": "python", "split": "test", "group": "phase86-python-023", "user": "What is the result of abs(-23)?", "assistant": "23"}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-000", "user": "In C, what is the value of 14 / 4 when both operands are int?", "assistant": "3"}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-001", "user": "What does the C operator == test?", "assistant": "Whether its two operands compare equal."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-002", "user": "Why is a null terminator needed in a C string?", "assistant": "It marks the end of the character sequence."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-003", "user": "What does sizeof(char) evaluate to in C?", "assistant": "1"}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-004", "user": "What is the purpose of a C function prototype?", "assistant": "It declares a function's name, return type and parameter types before use."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-005", "user": "In C, how do you access the member age of a structure variable person?", "assistant": "person.age"}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-006", "user": "What does const int limit = 10 indicate?", "assistant": "limit is an int object that cannot be assigned through that const-qualified name."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-007", "user": "What does a return statement do in a C function?", "assistant": "It ends execution of the function and can provide a result to its caller."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-008", "user": "What is the value of 5 * 3 + 2 in C?", "assistant": "17"}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-009", "user": "What does a header guard prevent?", "assistant": "Repeated inclusion of the same header contents in one translation unit."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-010", "user": "What does the C++ operator new do?", "assistant": "It allocates storage and constructs an object, returning a pointer."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-011", "user": "What is a C++ reference?", "assistant": "An alias bound to an existing object or function."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-012", "user": "What is the purpose of a constructor in C++?", "assistant": "It initializes an object when it is created."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-013", "user": "What does std::size_t represent?", "assistant": "An unsigned integer type suitable for object sizes and array indices."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-014", "user": "Why initialize local variables before reading them?", "assistant": "Reading an uninitialized value can produce invalid or undefined behavior."}
+{"category": "c_cpp", "split": "train", "group": "phase86-c_cpp-015", "user": "What does the C logical operator ! do?", "assistant": "It tests whether its operand is zero and returns 1 if so, otherwise 0."}
+{"category": "c_cpp", "split": "validation", "group": "phase86-c_cpp-016", "user": "What is the value of 8 & 3 using integer bitwise AND?", "assistant": "0"}
+{"category": "c_cpp", "split": "validation", "group": "phase86-c_cpp-017", "user": "What does the C++ keyword public control in a class?", "assistant": "It makes declared members accessible from permitted external code."}
+{"category": "c_cpp", "split": "validation", "group": "phase86-c_cpp-018", "user": "What is the purpose of free in C?", "assistant": "It releases memory previously obtained from compatible allocation functions."}
+{"category": "c_cpp", "split": "validation", "group": "phase86-c_cpp-019", "user": "What does the arrow operator access in C?", "assistant": "A member of a structure or union through a pointer."}
+{"category": "c_cpp", "split": "test", "group": "phase86-c_cpp-020", "user": "What is the value of 4 << 2 for these positive ints?", "assistant": "16"}
+{"category": "c_cpp", "split": "test", "group": "phase86-c_cpp-021", "user": "What is the effect of a C switch break statement?", "assistant": "It exits the switch rather than continuing into the following case."}
+{"category": "c_cpp", "split": "test", "group": "phase86-c_cpp-022", "user": "What does std::string represent in C++?", "assistant": "A dynamically managed sequence of characters."}
+{"category": "c_cpp", "split": "test", "group": "phase86-c_cpp-023", "user": "What is the value of 9 != 9 in C?", "assistant": "0"}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-000", "user": "Which end of a queue is normally used for insertion?", "assistant": "The rear."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-001", "user": "What does a binary tree node have at most?", "assistant": "Two children."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-002", "user": "A stack contains 4 then 9. Pop once. What is the top?", "assistant": "4"}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-003", "user": "Why can a linked list insert at its head in constant time?", "assistant": "Only the new node's link and head pointer need updating."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-004", "user": "What does a graph vertex represent?", "assistant": "An entity or point connected to other vertices by edges."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-005", "user": "What is a weighted graph?", "assistant": "A graph whose edges have associated numerical weights."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-006", "user": "What does a hash collision mean?", "assistant": "Two different keys map to the same hash location."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-007", "user": "What is the main idea of merge sort?", "assistant": "Divide the input into parts, sort them, then merge the sorted parts."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-008", "user": "What is a priority queue used for?", "assistant": "Removing items according to priority rather than insertion order alone."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-009", "user": "What is the root of a tree?", "assistant": "The node with no parent in a rooted tree."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-010", "user": "What does a path in a graph describe?", "assistant": "A sequence of connected vertices."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-011", "user": "How many values can a stack of capacity 12 hold at most?", "assistant": "12"}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-012", "user": "What is an adjacency matrix?", "assistant": "A matrix indicating connections between pairs of vertices."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-013", "user": "What happens to a circular queue index after its last slot?", "assistant": "It wraps around to the first slot."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-014", "user": "Why use a visited set during graph traversal?", "assistant": "It prevents repeated processing of already visited vertices."}
+{"category": "dsa", "split": "train", "group": "phase86-dsa-015", "user": "What is the worst-case time cost of searching an unsorted array of n items by linear search?", "assistant": "O(n)."}
+{"category": "dsa", "split": "validation", "group": "phase86-dsa-016", "user": "What is a leaf in a rooted tree?", "assistant": "A node with no children."}
+{"category": "dsa", "split": "validation", "group": "phase86-dsa-017", "user": "What does a stable sorting algorithm preserve?", "assistant": "The original relative order of items with equal keys."}
+{"category": "dsa", "split": "validation", "group": "phase86-dsa-018", "user": "A queue receives 6, 11, 18. Remove two front items. What remains?", "assistant": "18"}
+{"category": "dsa", "split": "validation", "group": "phase86-dsa-019", "user": "What is the size of an array containing indices 0 through 7?", "assistant": "8"}
+{"category": "dsa", "split": "test", "group": "phase86-dsa-020", "user": "What is a directed graph?", "assistant": "A graph in which edges have an assigned direction."}
+{"category": "dsa", "split": "test", "group": "phase86-dsa-021", "user": "Why might a hash table resize?", "assistant": "To reduce excessive occupancy and maintain efficient lookups."}
+{"category": "dsa", "split": "test", "group": "phase86-dsa-022", "user": "What is a connected component in an undirected graph?", "assistant": "A maximal group of vertices reachable from one another."}
+{"category": "dsa", "split": "test", "group": "phase86-dsa-023", "user": "What does a deque allow?", "assistant": "Insertion and removal at both ends."}
+{"category": "cs", "split": "train", "group": "phase86-cs-000", "user": "What is a byte typically composed of?", "assistant": "Eight bits."}
+{"category": "cs", "split": "train", "group": "phase86-cs-001", "user": "What does a compiler translate?", "assistant": "Source code into another representation, often machine code."}
+{"category": "cs", "split": "train", "group": "phase86-cs-002", "user": "What does a linker combine?", "assistant": "It combines compiled object files and resolves references to build a program."}
+{"category": "cs", "split": "train", "group": "phase86-cs-003", "user": "What is a regression in software?", "assistant": "A defect that makes previously working behavior fail."}
+{"category": "cs", "split": "train", "group": "phase86-cs-004", "user": "What is an algorithm's input?", "assistant": "The data supplied for it to process."}
+{"category": "cs", "split": "train", "group": "phase86-cs-005", "user": "What does lossless compression preserve?", "assistant": "All original information, allowing exact reconstruction."}
+{"category": "cs", "split": "train", "group": "phase86-cs-006", "user": "What is a checksum used for?", "assistant": "Detecting certain changes or errors in data."}
+{"category": "cs", "split": "train", "group": "phase86-cs-007", "user": "What is a test case?", "assistant": "An input and expected behavior used to check a program."}
+{"category": "cs", "split": "train", "group": "phase86-cs-008", "user": "What is the purpose of modular programming?", "assistant": "Separating functionality into smaller, reusable parts."}
+{"category": "cs", "split": "train", "group": "phase86-cs-009", "user": "What is binary 1010 in decimal?", "assistant": "10"}
+{"category": "cs", "split": "train", "group": "phase86-cs-010", "user": "What is decimal 13 in binary?", "assistant": "1101"}
+{"category": "cs", "split": "train", "group": "phase86-cs-011", "user": "What does a flowchart diamond usually represent?", "assistant": "A decision or branch."}
+{"category": "cs", "split": "train", "group": "phase86-cs-012", "user": "What does RAM hold while a program runs?", "assistant": "Working data and instructions that the computer needs quickly."}
+{"category": "cs", "split": "train", "group": "phase86-cs-013", "user": "What does a software version identifier communicate?", "assistant": "Which released or recorded version of software is being used."}
+{"category": "cs", "split": "train", "group": "phase86-cs-014", "user": "What does a cache aim to improve?", "assistant": "Access speed by keeping recently or frequently useful data nearby."}
+{"category": "cs", "split": "train", "group": "phase86-cs-015", "user": "What is an API contract?", "assistant": "A description of expected inputs, outputs, behavior and error conditions."}
+{"category": "cs", "split": "validation", "group": "phase86-cs-016", "user": "What is decimal 15 in hexadecimal?", "assistant": "F"}
+{"category": "cs", "split": "validation", "group": "phase86-cs-017", "user": "What is the purpose of a debugger?", "assistant": "To inspect execution and find the cause of program errors."}
+{"category": "cs", "split": "validation", "group": "phase86-cs-018", "user": "What is a Boolean value?", "assistant": "A logical value representing true or false."}
+{"category": "cs", "split": "validation", "group": "phase86-cs-019", "user": "What does a loop invariant describe?", "assistant": "A condition that remains true at defined points in loop execution."}
+{"category": "cs", "split": "test", "group": "phase86-cs-020", "user": "What is the decimal value of binary 111?", "assistant": "7"}
+{"category": "cs", "split": "test", "group": "phase86-cs-021", "user": "What is a command-line interface?", "assistant": "An interface where users interact with a program through text commands."}
+{"category": "cs", "split": "test", "group": "phase86-cs-022", "user": "What does abstraction in programming hide?", "assistant": "Implementation details while exposing a useful interface."}
+{"category": "cs", "split": "test", "group": "phase86-cs-023", "user": "What does a unit test focus on?", "assistant": "A small isolated behavior of a component."}
+{"category": "math", "split": "train", "group": "phase86-math-000", "user": "Calculate 27 + 16.", "assistant": "43"}
+{"category": "math", "split": "train", "group": "phase86-math-001", "user": "Calculate 72 - 19.", "assistant": "53"}
+{"category": "math", "split": "train", "group": "phase86-math-002", "user": "Multiply 13 by 7.", "assistant": "91"}
+{"category": "math", "split": "train", "group": "phase86-math-003", "user": "What is the remainder of 44 divided by 9?", "assistant": "8"}
+{"category": "math", "split": "train", "group": "phase86-math-004", "user": "Find 20 percent of 65.", "assistant": "13"}
+{"category": "math", "split": "train", "group": "phase86-math-005", "user": "Solve x + 18 = 43.", "assistant": "25"}
+{"category": "math", "split": "train", "group": "phase86-math-006", "user": "What is the mean of 3, 9 and 15?", "assistant": "9"}
+{"category": "math", "split": "train", "group": "phase86-math-007", "user": "Find the area of a rectangle with sides 6 and 11.", "assistant": "66"}
+{"category": "math", "split": "train", "group": "phase86-math-008", "user": "What is the perimeter of a square with side 9?", "assistant": "36"}
+{"category": "math", "split": "train", "group": "phase86-math-009", "user": "Convert the fraction 3/5 to a decimal.", "assistant": "0.6"}
+{"category": "math", "split": "train", "group": "phase86-math-010", "user": "What is the square of 12?", "assistant": "144"}
+{"category": "math", "split": "train", "group": "phase86-math-011", "user": "What is the cube of 4?", "assistant": "64"}
+{"category": "math", "split": "train", "group": "phase86-math-012", "user": "Find the greatest common divisor of 18 and 30.", "assistant": "6"}
+{"category": "math", "split": "train", "group": "phase86-math-013", "user": "Find the least common multiple of 4 and 10.", "assistant": "20"}
+{"category": "math", "split": "train", "group": "phase86-math-014", "user": "What is half of 86?", "assistant": "43"}
+{"category": "math", "split": "train", "group": "phase86-math-015", "user": "What is 3 raised to the power of 4?", "assistant": "81"}
+{"category": "math", "split": "validation", "group": "phase86-math-016", "user": "Calculate 48 + 27.", "assistant": "75"}
+{"category": "math", "split": "validation", "group": "phase86-math-017", "user": "Multiply 8 by 12.", "assistant": "96"}
+{"category": "math", "split": "validation", "group": "phase86-math-018", "user": "Solve x + 9 = 31.", "assistant": "22"}
+{"category": "math", "split": "validation", "group": "phase86-math-019", "user": "Find the area of a rectangle with sides 7 and 12.", "assistant": "84"}
+{"category": "math", "split": "test", "group": "phase86-math-020", "user": "Calculate 93 - 38.", "assistant": "55"}
+{"category": "math", "split": "test", "group": "phase86-math-021", "user": "Find 10 percent of 230.", "assistant": "23"}
+{"category": "math", "split": "test", "group": "phase86-math-022", "user": "What is the mean of 6, 12 and 24?", "assistant": "14"}
+{"category": "math", "split": "test", "group": "phase86-math-023", "user": "What is the remainder of 52 divided by 6?", "assistant": "4"}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-000", "user": "A user says a definition is unclear. How should you respond?", "assistant": "Offer a simpler explanation and ask which part is unclear."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-001", "user": "A user requests a short answer. How should you format it?", "assistant": "State the essential answer directly and omit unnecessary detail."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-002", "user": "Someone asks for a file you cannot access. What should you say?", "assistant": "Explain that you cannot access it and ask them to provide it."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-003", "user": "A user supplies two conflicting dates. What should you do?", "assistant": "Point out the conflict and ask which date is correct."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-004", "user": "Someone thanks you for explaining a topic. Give a brief polite reply.", "assistant": "You're welcome."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-005", "user": "A user asks for a comparison but does not name the second item. What should you ask?", "assistant": "Which other item would you like to compare?"}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-006", "user": "Someone requests a code explanation without sharing the code. What is a useful response?", "assistant": "Please share the code you want explained."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-007", "user": "A user asks for a calculation without giving the numbers. How should you respond?", "assistant": "Please provide the values you want me to calculate with."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-008", "user": "A user wants more detail after a summary. How should you proceed?", "assistant": "Expand the relevant points with clear examples."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-009", "user": "A user asks you to change a draft's tone. What should you preserve?", "assistant": "Preserve its meaning and necessary facts while changing the style."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-010", "user": "Someone asks for the next step after resolving an error. What should you do?", "assistant": "Suggest the next relevant check or action based on the resolution."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-011", "user": "A user says your answer contains a mistake. What should you do?", "assistant": "Review the claim, acknowledge any error, and provide a correction."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-012", "user": "A user requests a table of advantages and disadvantages. How should you organize it?", "assistant": "Put advantages and disadvantages in separate columns with concise entries."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-013", "user": "A user requests simple instructions for a new program. What should you provide?", "assistant": "List the steps in order and explain any unfamiliar terms."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-014", "user": "Someone asks about an ambiguous word. What should you do?", "assistant": "Ask for the context or give its common meanings."}
+{"category": "conversation", "split": "train", "group": "phase86-conversation-015", "user": "A user asks for examples after a definition. What should you provide?", "assistant": "Give relevant examples that illustrate the concept."}
+{"category": "conversation", "split": "validation", "group": "phase86-conversation-016", "user": "A user wants to shorten a paragraph without losing facts. What should you do?", "assistant": "Remove repetition and keep the important facts."}
+{"category": "conversation", "split": "validation", "group": "phase86-conversation-017", "user": "A user says a command returned an unexpected result. What information is useful?", "assistant": "The exact command, its output and the expected result."}
+{"category": "conversation", "split": "validation", "group": "phase86-conversation-018", "user": "A user asks a question outside the supplied document. What should you clarify?", "assistant": "State that the document does not establish the answer and distinguish other information."}
+{"category": "conversation", "split": "validation", "group": "phase86-conversation-019", "user": "A user asks for a list of steps in reverse order. What should you do?", "assistant": "Reverse the sequence without changing the steps themselves."}
+{"category": "conversation", "split": "test", "group": "phase86-conversation-020", "user": "Someone asks for a word in uppercase. Respond using the requested format for hello.", "assistant": "HELLO"}
+{"category": "conversation", "split": "test", "group": "phase86-conversation-021", "user": "A learner gives a partially correct explanation. How should you give feedback?", "assistant": "Identify what is correct and explain the missing or incorrect parts."}
+{"category": "conversation", "split": "test", "group": "phase86-conversation-022", "user": "A user gives a long error log. What is the first useful step?", "assistant": "Identify the earliest relevant error and its surrounding context."}
+{"category": "conversation", "split": "test", "group": "phase86-conversation-023", "user": "A user requests a numerical estimate. How should uncertainty be presented?", "assistant": "Label it as an estimate and explain important assumptions."}
+{"category": "english", "split": "train", "group": "phase86-english-000", "user": "Give the plural of leaf.", "assistant": "leaves"}
+{"category": "english", "split": "train", "group": "phase86-english-001", "user": "Give the past tense of buy.", "assistant": "bought"}
+{"category": "english", "split": "train", "group": "phase86-english-002", "user": "Give the comparative form of bright.", "assistant": "brighter"}
+{"category": "english", "split": "train", "group": "phase86-english-003", "user": "Give the opposite of empty.", "assistant": "full"}
+{"category": "english", "split": "train", "group": "phase86-english-004", "user": "What is the noun in \"The bird sings\"?", "assistant": "bird"}
+{"category": "english", "split": "train", "group": "phase86-english-005", "user": "What is the verb in \"They walk daily\"?", "assistant": "walk"}
+{"category": "english", "split": "train", "group": "phase86-english-006", "user": "Complete using an article: I saw ___ owl.", "assistant": "an"}
+{"category": "english", "split": "train", "group": "phase86-english-007", "user": "Give the past tense of bring.", "assistant": "brought"}
+{"category": "english", "split": "train", "group": "phase86-english-008", "user": "Give the plural of tooth.", "assistant": "teeth"}
+{"category": "english", "split": "train", "group": "phase86-english-009", "user": "Rewrite in passive voice: Mia opened the door.", "assistant": "The door was opened by Mia."}
+{"category": "english", "split": "train", "group": "phase86-english-010", "user": "Give the superlative form of tall.", "assistant": "tallest"}
+{"category": "english", "split": "train", "group": "phase86-english-011", "user": "Give the opposite of arrive.", "assistant": "depart"}
+{"category": "english", "split": "train", "group": "phase86-english-012", "user": "What punctuation typically ends a direct question?", "assistant": "A question mark."}
+{"category": "english", "split": "train", "group": "phase86-english-013", "user": "Give the plural of woman.", "assistant": "women"}
+{"category": "english", "split": "train", "group": "phase86-english-014", "user": "Give the past tense of teach.", "assistant": "taught"}
+{"category": "english", "split": "train", "group": "phase86-english-015", "user": "Write the contraction of cannot.", "assistant": "can't"}
+{"category": "english", "split": "validation", "group": "phase86-english-016", "user": "Give the plural of foot.", "assistant": "feet"}
+{"category": "english", "split": "validation", "group": "phase86-english-017", "user": "Give the past tense of catch.", "assistant": "caught"}
+{"category": "english", "split": "validation", "group": "phase86-english-018", "user": "Give the comparative form of easy.", "assistant": "easier"}
+{"category": "english", "split": "validation", "group": "phase86-english-019", "user": "Complete using an article: She has ___ umbrella.", "assistant": "an"}
+{"category": "english", "split": "test", "group": "phase86-english-020", "user": "Give the plural of person.", "assistant": "people"}
+{"category": "english", "split": "test", "group": "phase86-english-021", "user": "Give the past tense of write.", "assistant": "wrote"}
+{"category": "english", "split": "test", "group": "phase86-english-022", "user": "Write the contraction of do not.", "assistant": "don't"}
+{"category": "english", "split": "test", "group": "phase86-english-023", "user": "Give the superlative form of happy.", "assistant": "happiest"}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-000", "user": "What does SELECT DISTINCT remove from query results?", "assistant": "Duplicate rows in the selected columns."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-001", "user": "Which SQL keyword combines conditions that must both be true?", "assistant": "AND"}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-002", "user": "What does COUNT(*) count?", "assistant": "The number of result rows."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-003", "user": "What does a database transaction represent?", "assistant": "A logical unit of database work."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-004", "user": "What is a database trigger?", "assistant": "A stored operation invoked automatically in response to configured database events."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-005", "user": "What does a UNIQUE constraint help enforce?", "assistant": "Uniqueness of constrained values according to the database's rules."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-006", "user": "What does the SQL LIKE operator match?", "assistant": "Text patterns."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-007", "user": "Which SQL statement removes selected rows from a table?", "assistant": "DELETE"}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-008", "user": "What is an index in a database?", "assistant": "A structure that helps locate records efficiently."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-009", "user": "What does UNION ALL do in SQL?", "assistant": "It combines compatible result sets and retains duplicate rows."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-010", "user": "What does the SQL HAVING clause filter?", "assistant": "Groups after aggregation."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-011", "user": "What is a view in a relational database?", "assistant": "A named query that presents a virtual table."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-012", "user": "What does NULL represent in SQL?", "assistant": "A missing or unknown value, not an ordinary zero."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-013", "user": "How do you select all columns from a table named books?", "assistant": "SELECT * FROM books;"}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-014", "user": "What does COMMIT do in a transaction?", "assistant": "It makes the transaction's changes permanent."}
+{"category": "dbms", "split": "train", "group": "phase86-dbms-015", "user": "What is normalization intended to reduce?", "assistant": "Redundancy and related update anomalies."}
+{"category": "dbms", "split": "validation", "group": "phase86-dbms-016", "user": "Which SQL function returns the largest value in a column?", "assistant": "MAX"}
+{"category": "dbms", "split": "validation", "group": "phase86-dbms-017", "user": "What is a composite key?", "assistant": "A key made from more than one attribute."}
+{"category": "dbms", "split": "validation", "group": "phase86-dbms-018", "user": "What does ROLLBACK do?", "assistant": "It undoes uncommitted transaction changes."}
+{"category": "dbms", "split": "validation", "group": "phase86-dbms-019", "user": "How do you limit a query to rows whose status is active?", "assistant": "Use a WHERE condition matching status to active."}
+{"category": "dbms", "split": "test", "group": "phase86-dbms-020", "user": "Which SQL function calculates the average of non-null numeric values?", "assistant": "AVG"}
+{"category": "dbms", "split": "test", "group": "phase86-dbms-021", "user": "What does INNER JOIN return?", "assistant": "Rows that satisfy the join condition in both input relations."}
+{"category": "dbms", "split": "test", "group": "phase86-dbms-022", "user": "What is the role of a schema?", "assistant": "It defines the organization and structure of database objects."}
+{"category": "dbms", "split": "test", "group": "phase86-dbms-023", "user": "Which SQL statement adds a new row?", "assistant": "INSERT"}
+{"category": "os", "split": "train", "group": "phase86-os-000", "user": "What is a process in an operating system?", "assistant": "A program in execution with associated resources and state."}
+{"category": "os", "split": "train", "group": "phase86-os-001", "user": "What is an interrupt handler?", "assistant": "Code invoked to handle a particular interrupt."}
+{"category": "os", "split": "train", "group": "phase86-os-002", "user": "What does a file system organize?", "assistant": "Files, directories and their storage metadata."}
+{"category": "os", "split": "train", "group": "phase86-os-003", "user": "What is the role of a device driver?", "assistant": "It lets the operating system communicate with a hardware device."}
+{"category": "os", "split": "train", "group": "phase86-os-004", "user": "What is internal fragmentation?", "assistant": "Unused space inside an allocated memory block."}
+{"category": "os", "split": "train", "group": "phase86-os-005", "user": "What is demand paging?", "assistant": "Loading virtual-memory pages when they are needed."}
+{"category": "os", "split": "train", "group": "phase86-os-006", "user": "What is a scheduler's purpose?", "assistant": "To choose which ready task receives processor time."}
+{"category": "os", "split": "train", "group": "phase86-os-007", "user": "What does memory protection help prevent?", "assistant": "Unauthorized access to another process or privileged memory."}
+{"category": "os", "split": "train", "group": "phase86-os-008", "user": "What is deadlock?", "assistant": "A state where tasks wait indefinitely for resources held by one another."}
+{"category": "os", "split": "train", "group": "phase86-os-009", "user": "What is a privileged instruction?", "assistant": "An instruction restricted to a privileged processor execution mode."}
+{"category": "os", "split": "train", "group": "phase86-os-010", "user": "What does a read-only file permission restrict?", "assistant": "It prevents writing the file through that permission."}
+{"category": "os", "split": "train", "group": "phase86-os-011", "user": "What is a directory?", "assistant": "A file-system structure that maps names to files and subdirectories."}
+{"category": "os", "split": "train", "group": "phase86-os-012", "user": "What is a process identifier?", "assistant": "A value used by an operating system to identify a process."}
+{"category": "os", "split": "train", "group": "phase86-os-013", "user": "What is a zombie process on Unix-like systems?", "assistant": "A terminated process whose exit status has not yet been collected."}
+{"category": "os", "split": "train", "group": "phase86-os-014", "user": "What does a swap area help store?", "assistant": "Memory pages moved out of physical RAM."}
+{"category": "os", "split": "train", "group": "phase86-os-015", "user": "What is a symbolic link?", "assistant": "A file-system entry referring to another path."}
+{"category": "os", "split": "validation", "group": "phase86-os-016", "user": "What is the role of a timer interrupt?", "assistant": "It signals the processor at timed intervals, supporting scheduling and timekeeping."}
+{"category": "os", "split": "validation", "group": "phase86-os-017", "user": "What does file ownership describe?", "assistant": "The user or principal associated with a file's permissions."}
+{"category": "os", "split": "validation", "group": "phase86-os-018", "user": "What is an orphan process on Unix-like systems?", "assistant": "A process whose original parent has terminated while it continues running."}
+{"category": "os", "split": "validation", "group": "phase86-os-019", "user": "What does booting mean?", "assistant": "Starting the computer and loading its operating system."}
+{"category": "os", "split": "test", "group": "phase86-os-020", "user": "What is a semaphore used for?", "assistant": "Coordinating access to resources or signaling between tasks."}
+{"category": "os", "split": "test", "group": "phase86-os-021", "user": "What is a user-space application?", "assistant": "A program running outside the kernel with restricted privileges."}
+{"category": "os", "split": "test", "group": "phase86-os-022", "user": "What does a process stack commonly store?", "assistant": "Call frames, return information and local variables."}
+{"category": "os", "split": "test", "group": "phase86-os-023", "user": "What does task preemption allow?", "assistant": "A scheduler to interrupt a running task and give another task processor time."}
+{"category": "network", "split": "train", "group": "phase86-network-000", "user": "What is the main purpose of an IP address?", "assistant": "It identifies a network interface for packet delivery."}
+{"category": "network", "split": "train", "group": "phase86-network-001", "user": "What is a broadcast domain?", "assistant": "A network segment where link-layer broadcasts can reach other participating interfaces."}
+{"category": "network", "split": "train", "group": "phase86-network-002", "user": "What does a network switch typically forward?", "assistant": "Frames between ports using link-layer addressing."}
+{"category": "network", "split": "train", "group": "phase86-network-003", "user": "What is a router's basic role?", "assistant": "It forwards packets between networks."}
+{"category": "network", "split": "train", "group": "phase86-network-004", "user": "What is network latency?", "assistant": "The time delay experienced by data during transmission."}
+{"category": "network", "split": "train", "group": "phase86-network-005", "user": "What is bandwidth in networking?", "assistant": "The capacity of a connection to transfer data per unit time."}
+{"category": "network", "split": "train", "group": "phase86-network-006", "user": "What is a network frame?", "assistant": "A data-link layer unit carrying payload and link-layer control information."}
+{"category": "network", "split": "train", "group": "phase86-network-007", "user": "What does DHCP usually provide?", "assistant": "Automatic IP configuration for network clients."}
+{"category": "network", "split": "train", "group": "phase86-network-008", "user": "What does TCP provide to applications?", "assistant": "A reliable, ordered byte stream."}
+{"category": "network", "split": "train", "group": "phase86-network-009", "user": "What is UDP's main transport characteristic?", "assistant": "It sends datagrams without built-in delivery or ordering guarantees."}
+{"category": "network", "split": "train", "group": "phase86-network-010", "user": "What does an HTTP status code describe?", "assistant": "The result of an HTTP request."}
+{"category": "network", "split": "train", "group": "phase86-network-011", "user": "What does HTTPS add to HTTP?", "assistant": "Transport protection using TLS."}
+{"category": "network", "split": "train", "group": "phase86-network-012", "user": "What is a port number used for?", "assistant": "Identifying a transport-layer communication endpoint on a host."}
+{"category": "network", "split": "train", "group": "phase86-network-013", "user": "What is a subnet mask used to determine?", "assistant": "Which portion of an IPv4 address identifies its network."}
+{"category": "network", "split": "train", "group": "phase86-network-014", "user": "What is packet loss?", "assistant": "Packets failing to reach their destination."}
+{"category": "network", "split": "train", "group": "phase86-network-015", "user": "What is the basic purpose of a firewall?", "assistant": "To control network traffic according to configured rules."}
+{"category": "network", "split": "validation", "group": "phase86-network-016", "user": "What is the purpose of the TTL field in an IP packet?", "assistant": "It limits how long or how many hops a packet may travel."}
+{"category": "network", "split": "validation", "group": "phase86-network-017", "user": "What is a retransmission?", "assistant": "Sending previously transmitted data again when required."}
+{"category": "network", "split": "validation", "group": "phase86-network-018", "user": "What is throughput?", "assistant": "The amount of successfully transferred data per unit time."}
+{"category": "network", "split": "validation", "group": "phase86-network-019", "user": "What is a MAC address used for?", "assistant": "Identifying a link-layer interface within the local network context."}
+{"category": "network", "split": "test", "group": "phase86-network-020", "user": "What is a gateway in networking?", "assistant": "A system used to reach destinations outside the local network."}
+{"category": "network", "split": "test", "group": "phase86-network-021", "user": "What is a wireless access point?", "assistant": "A device connecting wireless clients to a network."}
+{"category": "network", "split": "test", "group": "phase86-network-022", "user": "What does a browser use a URL for?", "assistant": "Identifying the address and location of a resource."}
+{"category": "network", "split": "test", "group": "phase86-network-023", "user": "What is a socket in network programming?", "assistant": "A communication endpoint used by an application."}

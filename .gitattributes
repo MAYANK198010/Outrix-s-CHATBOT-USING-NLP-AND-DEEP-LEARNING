@@ -4,3 +4,5 @@ data/corpus_examples/*.jsonl text eol=lf
 data/instruction_examples/*.jsonl text eol=lf
 
 data/instruction_curriculum/*.jsonl text eol=lf
+
+data/instruction_capacity/*.jsonl text eol=lf
