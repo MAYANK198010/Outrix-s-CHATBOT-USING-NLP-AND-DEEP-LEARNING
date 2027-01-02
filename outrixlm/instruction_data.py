@@ -60,7 +60,14 @@ def normalized_row(row):
         if re.search(r"(?im)^\s*(?:user|outrixlm):", value):
             raise ValueError("Reserved role marker")
         texts[key] = value
-    return {"split": row["split"], "group": group, **texts}
+    result = {"split": row["split"], "group": group, **texts}
+    # Optional, backwards-compatible Phase 8.5 metadata.
+    if "category" in row:
+        category = row["category"]
+        if not isinstance(category, str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", category):
+            raise ValueError("Invalid instruction category")
+        result["category"] = category
+    return result
 
 
 def source_rows(path):
@@ -106,6 +113,7 @@ def prepare(manifest, output):
     sources = list(source_metadata(manifest))
     output.parent.mkdir(parents=True, exist_ok=True)
     counts, split_counts = Counter(), Counter()
+    category_counts = {s: Counter() for s in SPLITS}
     with tempfile.TemporaryDirectory(prefix=".instruction-", dir=output.parent) as temp:
         stage = Path(temp) / "result"
         stage.mkdir()
@@ -140,6 +148,8 @@ def prepare(manifest, output):
                     files[split].write(json.dumps({**row, "id": key, "source_id": meta["id"],
                                                    "license": meta["license"]}, ensure_ascii=False) + "\n")
                     split_counts[split] += 1
+                    if "category" in row:
+                        category_counts[split][row["category"]] += 1
                     counts["accepted"] += 1
                     if counts["accepted"] % 1000 == 0:
                         db.commit()
@@ -151,6 +161,8 @@ def prepare(manifest, output):
                   "counts": dict(counts), "splits": {s: split_counts[s] for s in SPLITS},
                   "sha256": {s: sha256(stage / f"{s}.jsonl") for s in SPLITS},
                   "sources": [meta for meta, _ in sources]}
+        if any(category_counts.values()):
+            report["category_counts"] = {s: dict(sorted(category_counts[s].items())) for s in SPLITS}
         (stage / "manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         publish_directory(stage, output)
     return report

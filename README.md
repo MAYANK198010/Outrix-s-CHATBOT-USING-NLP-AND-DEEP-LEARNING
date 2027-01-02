@@ -81,3 +81,7 @@ See [Phase 8](docs/phase8.md) for reviewed single-turn examples, response-only l
 ## Phase 8.3: Nano v2 scaling
 
 Follow the [Nano v2 guide](docs/phase8.3.md) for expanded pinned licensed sources, balanced train-only BPE, 6.9M/8.55M parameter candidates, memory-aware CPU/XPU profiles, optimizer benchmarking, activation checkpointing, spread validation, resumable early stopping and a separate synthetic educational instruction experiment. Nano v1 artifacts and existing checkpoint identities are preserved.
+
+## Phase 8.5: diversified instruction curriculum and answer benchmarks
+
+See [Phase 8.5](docs/phase8.5.md) for original CC0 concept/exercise packs, category-balanced preparation with hash/length/arithmetic checks, fresh Nano v2 fine-tuning profiles, and independent public development/final benchmarks that score generated answers separately from teacher-forced perplexity. The 352-card curriculum is a reviewable seed dataset, not the proposed 14,000-example target or a guarantee of general reasoning.

@@ -1,0 +1,19 @@
+# Fresh experiment from the original Nano v2 base. Do not resume Phase 8.3 SFT.
+batch_size: 1
+sequence_length: 192
+gradient_accumulation: 2
+max_steps: 800
+warmup_steps: 50
+learning_rate: 0.00005
+eval_every: 50
+eval_batches: 128
+checkpoint_every: 50
+log_every: 25
+threads: 4
+seed: 42
+precision: fp32
+deterministic: true
+min_available_mb: 1024
+validation_spread: true
+early_stop_patience: 6
+early_stop_min_delta: 0.001

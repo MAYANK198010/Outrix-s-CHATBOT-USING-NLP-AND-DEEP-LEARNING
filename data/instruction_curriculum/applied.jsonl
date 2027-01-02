@@ -1,0 +1,88 @@
+{"category": "general", "split": "train", "group": "phase85-general-024", "user": "Which instrument measures air pressure?", "assistant": "A barometer."}
+{"category": "general", "split": "train", "group": "phase85-general-025", "user": "What gas do plants absorb during photosynthesis?", "assistant": "Carbon dioxide."}
+{"category": "general", "split": "train", "group": "phase85-general-026", "user": "At ordinary sea-level pressure, at what Celsius temperature does pure water freeze?", "assistant": "0 degrees Celsius."}
+{"category": "general", "split": "train", "group": "phase85-general-027", "user": "Which direction is opposite to west?", "assistant": "East."}
+{"category": "general", "split": "train", "group": "phase85-general-028", "user": "What is the name of the nearest star to Earth?", "assistant": "The Sun."}
+{"category": "general", "split": "train", "group": "phase85-general-029", "user": "Which organ pumps blood around the human body?", "assistant": "The heart."}
+{"category": "general", "split": "validation", "group": "phase85-general-030", "user": "Name the process by which a liquid becomes a gas at its surface.", "assistant": "Evaporation."}
+{"category": "general", "split": "test", "group": "phase85-general-031", "user": "What is the largest ocean on Earth?", "assistant": "The Pacific Ocean."}
+{"category": "python", "split": "train", "group": "phase85-python-024", "user": "What is the result of len([3, 8, 6])?", "assistant": "3"}
+{"category": "python", "split": "train", "group": "phase85-python-025", "user": "Evaluate 19 // 4 in Python.", "assistant": "4"}
+{"category": "python", "split": "train", "group": "phase85-python-026", "user": "What is the last item of [9, 2, 7] using index -1?", "assistant": "7"}
+{"category": "python", "split": "train", "group": "phase85-python-027", "user": "What is printed by print(\"cat\".upper())?", "assistant": "CAT"}
+{"category": "python", "split": "train", "group": "phase85-python-028", "user": "Evaluate 2 ** 5 in Python.", "assistant": "32"}
+{"category": "python", "split": "train", "group": "phase85-python-029", "user": "What is len(\"hello\")?", "assistant": "5"}
+{"category": "python", "split": "validation", "group": "phase85-python-030", "user": "What does print(3 < 7) output?", "assistant": "True"}
+{"category": "python", "split": "test", "group": "phase85-python-031", "user": "Evaluate \"ab\" * 3.", "assistant": "ababab"}
+{"category": "c_cpp", "split": "train", "group": "phase85-c_cpp-024", "user": "What is the result of integer expression 17 / 5 in C?", "assistant": "3"}
+{"category": "c_cpp", "split": "train", "group": "phase85-c_cpp-025", "user": "What is the value of 14 % 4 in C?", "assistant": "2"}
+{"category": "c_cpp", "split": "train", "group": "phase85-c_cpp-026", "user": "Given int x = 5; x += 3; what is x?", "assistant": "8"}
+{"category": "c_cpp", "split": "train", "group": "phase85-c_cpp-027", "user": "Which C keyword exits a loop immediately?", "assistant": "break"}
+{"category": "c_cpp", "split": "train", "group": "phase85-c_cpp-028", "user": "What is the first index of a C array?", "assistant": "0"}
+{"category": "c_cpp", "split": "train", "group": "phase85-c_cpp-029", "user": "Given int a[4] = {2,4,6,8}; what is a[2]?", "assistant": "6"}
+{"category": "c_cpp", "split": "validation", "group": "phase85-c_cpp-030", "user": "Which C++ access label allows access from outside the class?", "assistant": "public"}
+{"category": "c_cpp", "split": "test", "group": "phase85-c_cpp-031", "user": "What keyword returns a value from a C function?", "assistant": "return"}
+{"category": "dsa", "split": "train", "group": "phase85-dsa-024", "user": "Find the index of 7 in [4, 7, 9, 2] using zero-based indexing.", "assistant": "1"}
+{"category": "dsa", "split": "train", "group": "phase85-dsa-025", "user": "What is the worst-case time complexity of linear search?", "assistant": "O(n)"}
+{"category": "dsa", "split": "train", "group": "phase85-dsa-026", "user": "What is the worst-case complexity of binary search on a sorted array?", "assistant": "O(log n)"}
+{"category": "dsa", "split": "train", "group": "phase85-dsa-027", "user": "Push A, then B, then C onto an empty stack. What does pop return?", "assistant": "C"}
+{"category": "dsa", "split": "train", "group": "phase85-dsa-028", "user": "Enqueue X, then Y, then Z. What does dequeue return first?", "assistant": "X"}
+{"category": "dsa", "split": "train", "group": "phase85-dsa-029", "user": "Sort [8, 3, 6] in ascending order.", "assistant": "[3, 6, 8]"}
+{"category": "dsa", "split": "validation", "group": "phase85-dsa-030", "user": "How many nodes does a tree with three children of its root and no other nodes contain?", "assistant": "4"}
+{"category": "dsa", "split": "test", "group": "phase85-dsa-031", "user": "What is the number of comparisons to find the first element with linear search?", "assistant": "1"}
+{"category": "cs", "split": "train", "group": "phase85-cs-024", "user": "How many bits are in one conventional byte?", "assistant": "8"}
+{"category": "cs", "split": "train", "group": "phase85-cs-025", "user": "Convert binary 1010 to decimal.", "assistant": "10"}
+{"category": "cs", "split": "train", "group": "phase85-cs-026", "user": "What is the decimal value of hexadecimal F?", "assistant": "15"}
+{"category": "cs", "split": "train", "group": "phase85-cs-027", "user": "What is the result of true AND false?", "assistant": "false"}
+{"category": "cs", "split": "train", "group": "phase85-cs-028", "user": "How many bytes are in one KiB?", "assistant": "1024"}
+{"category": "cs", "split": "train", "group": "phase85-cs-029", "user": "Convert decimal 5 to binary.", "assistant": "101"}
+{"category": "cs", "split": "validation", "group": "phase85-cs-030", "user": "Which Git command shows the current working-tree status?", "assistant": "git status"}
+{"category": "cs", "split": "test", "group": "phase85-cs-031", "user": "What is the result of NOT true?", "assistant": "false"}
+{"category": "math", "split": "train", "group": "phase85-math-024", "user": "Calculate 34 + 19.", "assistant": "53"}
+{"category": "math", "split": "train", "group": "phase85-math-025", "user": "Calculate 80 - 27.", "assistant": "53"}
+{"category": "math", "split": "train", "group": "phase85-math-026", "user": "Multiply 7 by 9.", "assistant": "63"}
+{"category": "math", "split": "train", "group": "phase85-math-027", "user": "What is the remainder of 29 divided by 6?", "assistant": "5"}
+{"category": "math", "split": "train", "group": "phase85-math-028", "user": "Find 15 percent of 200.", "assistant": "30"}
+{"category": "math", "split": "train", "group": "phase85-math-029", "user": "Solve x + 8 = 17.", "assistant": "9"}
+{"category": "math", "split": "validation", "group": "phase85-math-030", "user": "What is the mean of 4, 8 and 12?", "assistant": "8"}
+{"category": "math", "split": "test", "group": "phase85-math-031", "user": "Find the area of a rectangle with sides 6 and 7.", "assistant": "42"}
+{"category": "conversation", "split": "train", "group": "phase85-conversation-024", "user": "Reply with a polite greeting in one sentence.", "assistant": "Hello! How can I help you?"}
+{"category": "conversation", "split": "train", "group": "phase85-conversation-025", "user": "Reply to \"Good morning\" politely.", "assistant": "Good morning!"}
+{"category": "conversation", "split": "train", "group": "phase85-conversation-026", "user": "Ask me which subject I want to study.", "assistant": "Which subject would you like to study?"}
+{"category": "conversation", "split": "train", "group": "phase85-conversation-027", "user": "Politely ask the user to clarify a missing detail.", "assistant": "Could you clarify that detail, please?"}
+{"category": "conversation", "split": "train", "group": "phase85-conversation-028", "user": "Reply to \"Goodbye\" in a brief polite way.", "assistant": "Goodbye, and take care."}
+{"category": "conversation", "split": "train", "group": "phase85-conversation-029", "user": "If you lack enough information, ask one question.", "assistant": "What additional information can you provide?"}
+{"category": "conversation", "split": "validation", "group": "phase85-conversation-030", "user": "State in one sentence that you are an AI model.", "assistant": "I am an AI language model."}
+{"category": "conversation", "split": "test", "group": "phase85-conversation-031", "user": "Say that you do not know an answer, without making up facts.", "assistant": "I do not know the answer with certainty."}
+{"category": "english", "split": "train", "group": "phase85-english-024", "user": "Give the plural of child.", "assistant": "children"}
+{"category": "english", "split": "train", "group": "phase85-english-025", "user": "Give the past tense of go.", "assistant": "went"}
+{"category": "english", "split": "train", "group": "phase85-english-026", "user": "Choose the correct word: an apple or a apple.", "assistant": "an apple"}
+{"category": "english", "split": "train", "group": "phase85-english-027", "user": "Correct: She go to school.", "assistant": "She goes to school."}
+{"category": "english", "split": "train", "group": "phase85-english-028", "user": "Give an antonym of hot.", "assistant": "cold"}
+{"category": "english", "split": "train", "group": "phase85-english-029", "user": "Give the comparative form of tall.", "assistant": "taller"}
+{"category": "english", "split": "validation", "group": "phase85-english-030", "user": "Replace \"I am\" with its usual contraction.", "assistant": "I'm"}
+{"category": "english", "split": "test", "group": "phase85-english-031", "user": "Correct the spelling of recieve.", "assistant": "receive"}
+{"category": "dbms", "split": "train", "group": "phase85-dbms-024", "user": "Which SQL keyword removes duplicate rows from SELECT results?", "assistant": "DISTINCT"}
+{"category": "dbms", "split": "train", "group": "phase85-dbms-025", "user": "Which SQL clause filters rows before grouping?", "assistant": "WHERE"}
+{"category": "dbms", "split": "train", "group": "phase85-dbms-026", "user": "Which function counts rows including those with null column values?", "assistant": "COUNT(*)"}
+{"category": "dbms", "split": "train", "group": "phase85-dbms-027", "user": "Which SQL statement adds new rows?", "assistant": "INSERT"}
+{"category": "dbms", "split": "train", "group": "phase85-dbms-028", "user": "Which SQL keyword sorts in descending order?", "assistant": "DESC"}
+{"category": "dbms", "split": "train", "group": "phase85-dbms-029", "user": "Write a query to retrieve all columns from students.", "assistant": "SELECT * FROM students;"}
+{"category": "dbms", "split": "validation", "group": "phase85-dbms-030", "user": "Write a query to count all rows in books.", "assistant": "SELECT COUNT(*) FROM books;"}
+{"category": "dbms", "split": "test", "group": "phase85-dbms-031", "user": "What condition checks whether a column named grade is null?", "assistant": "grade IS NULL"}
+{"category": "os", "split": "train", "group": "phase85-os-024", "user": "Which operating system component manages privileged hardware access?", "assistant": "The kernel."}
+{"category": "os", "split": "train", "group": "phase85-os-025", "user": "Which data structure commonly represents a FIFO ready queue?", "assistant": "A queue."}
+{"category": "os", "split": "train", "group": "phase85-os-026", "user": "If a page is 4096 bytes, how many bytes are in two pages?", "assistant": "8192"}
+{"category": "os", "split": "train", "group": "phase85-os-027", "user": "What does a file's read permission allow?", "assistant": "Reading the file."}
+{"category": "os", "split": "train", "group": "phase85-os-028", "user": "Which memory typically loses its contents when power is removed?", "assistant": "RAM"}
+{"category": "os", "split": "train", "group": "phase85-os-029", "user": "What is the usual term for switching from one running task to another?", "assistant": "Context switch."}
+{"category": "os", "split": "validation", "group": "phase85-os-030", "user": "If four tasks each receive a 10 ms slice, how long is one complete rotation ignoring overhead?", "assistant": "40 ms"}
+{"category": "os", "split": "test", "group": "phase85-os-031", "user": "Which synchronization primitive allows only one holder at a time?", "assistant": "A mutex."}
+{"category": "network", "split": "train", "group": "phase85-network-024", "user": "What protocol commonly resolves domain names?", "assistant": "DNS"}
+{"category": "network", "split": "train", "group": "phase85-network-025", "user": "Which transport protocol supplies ordered reliable byte streams?", "assistant": "TCP"}
+{"category": "network", "split": "train", "group": "phase85-network-026", "user": "What protocol provides encrypted web traffic in normal browser use?", "assistant": "HTTPS"}
+{"category": "network", "split": "train", "group": "phase85-network-027", "user": "What kind of network covers a single office?", "assistant": "LAN"}
+{"category": "network", "split": "train", "group": "phase85-network-028", "user": "If a link transfers 10 megabits each second, how many megabits in 3 seconds?", "assistant": "30"}
+{"category": "network", "split": "train", "group": "phase85-network-029", "user": "Which device forwards packets between different IP networks?", "assistant": "A router."}
+{"category": "network", "split": "validation", "group": "phase85-network-030", "user": "How many bits are in an IPv4 address?", "assistant": "32"}
+{"category": "network", "split": "test", "group": "phase85-network-031", "user": "What does the S in HTTPS stand for in common usage?", "assistant": "Secure."}
