@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+import subprocess
 from dataclasses import replace
 
 import numpy as np
@@ -10,8 +11,8 @@ import torch
 from outrixlm.config import ModelConfig
 from outrixlm.device import probe_device
 from outrixlm.tokenizer import BOS, EOS, PAD, ByteBPE
-from outrixlm.train import (atomic_save, check_precision, load_checkpoint, low_memory,
-                            train)
+from outrixlm.train import (CpuBF16Unavailable, atomic_save, check_precision,
+                            load_checkpoint, low_memory, probe_windows_cpu_bf16, train)
 from outrixlm.training_config import TrainingConfig, learning_rate
 from outrixlm.training_data import IGNORE, TokenBlocks, tokenize_split
 
@@ -197,9 +198,27 @@ def test_cpu_fp16_rejected():
 def test_cpu_bf16(corpus, setup, tmp_path):
     model, config = setup
     directory, tokenizer = corpus
-    result = train(model, replace(config, precision="bf16"), directory, tokenizer,
-                   tmp_path / "bf16", stop_after=1)
+    try:
+        result = train(model, replace(config, precision="bf16"), directory, tokenizer,
+                       tmp_path / "bf16", stop_after=1)
+    except CpuBF16Unavailable as exc:
+        pytest.skip(str(exc))
     assert result["step"] == 1
+
+
+@pytest.mark.parametrize("returncode", [0, 0xC000001D])
+def test_windows_bf16_native_probe(monkeypatch, returncode):
+    def run(args, **kwargs):
+        assert args[1] == "-c" and kwargs["timeout"] == 60
+        assert kwargs["check"] is False
+        return subprocess.CompletedProcess(args, returncode)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    if returncode:
+        with pytest.raises(CpuBF16Unavailable, match="use fp32"):
+            probe_windows_cpu_bf16()
+    else:
+        probe_windows_cpu_bf16()
 
 
 @pytest.mark.parametrize("device", ["xpu", "cuda"])

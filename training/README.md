@@ -88,7 +88,7 @@ memory. Prefer FP32 first; increase sequence length or microbatch only after
 monitoring. Copy a profile to customize it **before** starting a new run.
 Model context must be at least the configured sequence length.
 
-`--precision bf16` enables autocast on supported CPU/CUDA/XPU backends.
+`--precision bf16` enables autocast on supported CPU/CUDA/XPU backends. On Windows, CPU BF16 first runs an isolated small Transformer forward/backward probe; if native kernels fail (including illegal-instruction faults) or the probe times out, the command reports that FP32 is required. This guards the tested shapes, not every possible kernel or model size. FP32 and accelerator precision selection are unchanged.
 `--precision fp16` enables autocast and gradient scaling on compatible
 CUDA/XPU only. CPU FP16 is rejected. Availability is checked where PyTorch
 exposes it; unsupported operations or non-finite gradients stop the run rather

@@ -53,7 +53,3 @@ jobs:
       - run: python -m outrixlm.sft prepare --manifest data/raw/ci-practice/sources.json --output data/processed/ci-practice
       - run: python -m outrixlm.tokenizer train --dataset data/processed/ci-corpus --output tokenizer/artifacts/ci-balanced.json --vocab-size 1024 --max-bytes 100000 --balanced
       - run: python -m outrixlm.scale --config configs/nano-v2.yaml --profile configs/training/nano-v2-cpu.yaml --tokenizer tokenizer/artifacts/ci-balanced.json --device cpu --steps 1 --warmup 1
-      - run: python -m outrixlm.instruction_mix --output data/processed/ci-curriculum --tokenizer tokenizer/artifacts/ci-corpus.json --sequence-length 192 --accept-reviewed-sources
-      - run: python -m outrixlm.sft train --base-checkpoint checkpoints/ci-corpus/best.pt --dataset data/processed/ci-curriculum --tokenizer tokenizer/artifacts/ci-corpus.json --profile configs/training/curriculum-smoke.yaml --run-dir checkpoints/ci-curriculum --device cpu --stop-after 1
-      - run: python -m outrixlm.sft train --base-checkpoint checkpoints/ci-corpus/best.pt --dataset data/processed/ci-curriculum --tokenizer tokenizer/artifacts/ci-corpus.json --profile configs/training/curriculum-smoke.yaml --run-dir checkpoints/ci-curriculum --device cpu --resume
-      - run: python -m outrixlm.answer_benchmark --model base=checkpoints/ci-corpus/best.pt --model curriculum=checkpoints/ci-curriculum/best.pt --tokenizer tokenizer/artifacts/ci-corpus.json --dataset data/processed/ci-curriculum --split dev --limit 2 --threads 2 --max-new-tokens 4

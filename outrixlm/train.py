@@ -7,6 +7,8 @@ import math
 import os
 from pathlib import Path
 import random
+import subprocess
+import sys
 import tempfile
 import time
 
@@ -30,6 +32,49 @@ def autocast(device, precision):
                           dtype=torch.bfloat16 if precision == "bf16" else torch.float16)
 
 
+class CpuBF16Unavailable(ValueError):
+    """The Windows native BF16 smoke probe could not complete."""
+
+
+def probe_windows_cpu_bf16():
+    # Native illegal-instruction faults cannot be caught by Python. Probe in
+    # a child process, using the same Python/Torch and thread/determinism settings.
+    code = """
+import sys
+import torch
+from outrixlm.config import ModelConfig
+from outrixlm.model import OutrixLM
+
+torch.set_num_threads(int(sys.argv[1]))
+torch.use_deterministic_algorithms(sys.argv[2] == "1")
+torch.manual_seed(42)
+for width, length, heads in ((16, 8, 2), (128, 32, 4)):
+    model = OutrixLM(ModelConfig(vocab_size=260, context_length=length,
+                                 n_layers=1, n_heads=heads, d_model=width))
+    ids = torch.randint(260, (2, length))
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        _, loss = model(ids, ids)
+    loss.backward()
+    if not torch.isfinite(loss).item() or not all(
+        p.grad is not None and torch.isfinite(p.grad).all().item()
+        for p in model.parameters()
+    ):
+        raise RuntimeError("Non-finite BF16 training probe")
+"""
+    try:
+        result = subprocess.run(
+            [sys.executable, "-c", code, str(torch.get_num_threads()),
+             str(int(torch.are_deterministic_algorithms_enabled()))],
+            capture_output=True, timeout=60, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise CpuBF16Unavailable("Windows CPU BF16 probe could not complete; use fp32") from exc
+    if result.returncode:
+        raise CpuBF16Unavailable(
+            f"Windows CPU BF16 probe failed (exit {result.returncode}); use fp32"
+        )
+
+
 def check_precision(device, precision):
     if precision == "fp32":
         return
@@ -37,6 +82,8 @@ def check_precision(device, precision):
         raise ValueError("CPU FP16 training is not supported; use fp32 or bf16")
     if not torch.amp.autocast_mode.is_autocast_available(device.type):
         raise ValueError(f"Autocast unavailable on {device}")
+    if precision == "bf16" and device.type == "cpu" and sys.platform == "win32":
+        probe_windows_cpu_bf16()
     backend = getattr(torch, device.type)
     if precision == "bf16" and device.type != "cpu":
         supported = getattr(backend, "is_bf16_supported", None)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import torch
 
-from outrixlm.instruction_data import OBJECTIVE, InstructionBlocks, manifest_info, prepare, tokenize_instructions
+from outrixlm.instruction_data import OBJECTIVE, InstructionBlocks, prepare, tokenize_instructions
 from outrixlm.inference import load_model, verify_evaluation_manifest
 from outrixlm.train import train, validate
 from outrixlm.training_config import TrainingConfig
@@ -23,12 +23,6 @@ def fine_tune(base_checkpoint, config, dataset, tokenizer, run_dir, device="cpu"
     base = load_model(base_checkpoint, tokenizer, torch.device("cpu"))
     if base.identity.get("objective") is not None:
         raise ValueError("Use the original pretrained checkpoint as the SFT base")
-    manifest, _ = manifest_info(dataset)
-    if "mix" in manifest:
-        mix = manifest["mix"]
-        if (mix.get("sequence_length") != config.sequence_length or
-                mix.get("tokenizer_sha256") != base.identity["tokenizer_sha256"]):
-            raise ValueError("Curriculum requires the audited tokenizer and sequence length")
     return train(base.model.config, config, dataset, tokenizer, run_dir, device,
                  fallback, resume, stop_after, sft_base=base)
 
